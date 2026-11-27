@@ -37,9 +37,9 @@ export default function Loader({ onComplete }: LoaderProps) {
         <motion.div
           animate={reducedMotion ? { rotate: 0 } : { rotate: 360 }}
           transition={reducedMotion ? { duration: 0 } : { repeat: Infinity, duration: 1.5, ease: "linear" }}
-          className="absolute inset-0 border-4 border-t-accent-orange border-r-transparent border-b-accent-gold border-l-transparent rounded-full shadow-[0_0_15px_rgba(255,122,24,0.3)]"
+          className="accent-box-glow absolute inset-0 rounded-full border-4 border-l-transparent border-r-transparent border-b-accent-gold border-t-accent-orange"
         />
-        <div className="absolute inset-2 flex items-center justify-center font-cinzel text-accent-orange font-bold text-3xl drop-shadow-[0_0_8px_rgba(255,122,24,0.5)]">
+        <div className="accent-text-glow absolute inset-2 flex items-center justify-center font-cinzel text-3xl font-bold text-accent-orange">
           渦
         </div>
       </div>

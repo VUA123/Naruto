@@ -303,7 +303,7 @@ export const DETAIL_ENTRIES: DetailEntry[] = [
       description: item.description,
       color: item.color,
       image: item.image,
-      badges: [item.category, item.symbol],
+      badges: [item.category, "Visual Record"],
       stats: [],
       sections: [],
       backPath: KIND_PATHS.Gallery,

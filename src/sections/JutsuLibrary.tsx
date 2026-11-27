@@ -65,7 +65,7 @@ export default function JutsuLibrary() {
         <PageHeader
           eyebrow="Technique Registry"
           title={<>FAMOUS <span className="text-accent-orange">JUTSU LIBRARY</span></>}
-          subtitle="A RECORD OF LEGENDARY TECHNIQUES AND EXTRAORDINARY ABILITIES"
+          subtitle="A record of legendary techniques and extraordinary abilities."
           align="left"
         />
 

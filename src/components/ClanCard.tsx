@@ -1,19 +1,22 @@
 import { motion } from "framer-motion";
 import type { Clan } from "../data/clans";
 import { Shield, Sparkles } from "lucide-react";
+import usePointerSpotlight from "../hooks/usePointerSpotlight";
 
 interface ClanCardProps {
   clan: Clan;
 }
 
 export default function ClanCard({ clan }: ClanCardProps) {
+  const spotlight = usePointerSpotlight();
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       whileHover={{ y: -8, transition: { duration: 0.2 } }}
-      className="glass-panel relative rounded-2xl p-8 overflow-hidden border border-white/5 flex flex-col justify-between group h-full"
+      className="glass-panel pointer-spotlight relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/5 p-8 group"
+      {...spotlight}
     >
       {/* Absolute glow background decorative elements */}
       <div

@@ -58,6 +58,12 @@ export default function Cursor() {
     };
   }, []);
 
+  useEffect(() => {
+    if (reducedMotion || !window.matchMedia("(pointer: fine)").matches) return;
+    document.body.classList.add("has-custom-cursor");
+    return () => document.body.classList.remove("has-custom-cursor");
+  }, [reducedMotion]);
+
   if (isHidden || reducedMotion) return null;
 
   return (

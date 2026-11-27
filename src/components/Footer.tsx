@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 import { Link } from "react-router-dom";
+import useArchiveStore from "../hooks/useArchiveStore";
+import { DETAIL_ENTRIES } from "../data/details";
 
 const FOOTER_COLUMNS = [
   {
@@ -34,12 +36,14 @@ const FOOTER_COLUMNS = [
       { to: "/compare", label: "Compare Shinobi" },
       { to: "/quiz", label: "Ninja Quiz" },
       { to: "/glossary", label: "Glossary" },
+      { to: "/saved", label: "Saved Records" },
       { to: "/#daily-spotlight", label: "Daily Spotlight" }
     ]
   }
 ];
 
 export default function Footer() {
+  const { visited } = useArchiveStore();
   const scrollToTop = () => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
@@ -62,7 +66,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="md:col-span-5">
             <Link to="/" className="inline-flex items-center gap-3 mb-5 group">
-              <span className="font-cinzel text-accent-orange font-black text-2xl tracking-wider drop-shadow-[0_0_8px_rgba(255,122,24,0.3)] transition-colors group-hover:text-accent-gold">
+              <span className="accent-text-glow font-cinzel text-accent-orange font-black text-2xl tracking-wider transition-colors group-hover:text-accent-gold">
                 NINJA CHRONICLES
               </span>
             </Link>
@@ -116,10 +120,19 @@ export default function Footer() {
 
         {/* Bottom copyright and disclaimer */}
         <div className="w-full pt-8 flex flex-col lg:flex-row justify-between items-start lg:items-center text-xs text-white/30 gap-4">
-          <p>
-            © {new Date().getFullYear()} Ninja Chronicles. A fan-made archive,
-            built for the community.
-          </p>
+          <div>
+            <p>
+              © {new Date().getFullYear()} Ninja Chronicles. A fan-made archive,
+              built for the community.
+            </p>
+            <Link
+              to="/saved"
+              className="tabular-nums mt-2 inline-flex items-center gap-2 text-[11px] text-white/45 transition-colors hover:text-accent-orange"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-accent-orange" aria-hidden="true" />
+              Archive progress: {visited.length} / {DETAIL_ENTRIES.length} records viewed
+            </Link>
+          </div>
           <p className="max-w-2xl leading-relaxed lg:text-right">
             Unofficial fan project. Not affiliated with Shueisha, Studio Pierrot,
             or Masashi Kishimoto. Naruto © Masashi Kishimoto.

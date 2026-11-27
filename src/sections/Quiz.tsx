@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Check, RotateCcw, Trophy, X } from "lucide-react";
@@ -26,6 +26,16 @@ type Phase = "start" | "playing" | "results";
 const FOCUS_RING =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-orange focus-visible:ring-offset-2 focus-visible:ring-offset-[#070707]";
 const SHUFFLE_BASE_SEED = 0x5eed1234;
+const QUIZ_BEST_KEY = "ninja-quiz-best";
+
+function readBestScore(): number {
+  try {
+    const value = Number(localStorage.getItem(QUIZ_BEST_KEY));
+    return Number.isFinite(value) ? Math.min(Math.max(value, 0), 100) : 0;
+  } catch {
+    return 0;
+  }
+}
 
 function unique(values: string[]): string[] {
   return Array.from(new Set(values.map((value) => value.trim()).filter(Boolean)));
@@ -505,6 +515,7 @@ export default function Quiz() {
   const [selected, setSelected] = useState<number | null>(null);
   const [results, setResults] = useState<boolean[]>([]);
   const [attempt, setAttempt] = useState(0);
+  const [bestScore, setBestScore] = useState(readBestScore);
 
   const activeDifficulty = DIFFICULTIES.find((option) => option.id === difficulty) ?? DIFFICULTIES[0];
   const total = questions.length;
@@ -552,10 +563,23 @@ export default function Quiz() {
 
   const rank = rankFor(percentage);
 
+  useEffect(() => {
+    if (phase !== "results" || total === 0 || percentage <= bestScore) return;
+    setBestScore(percentage);
+    try {
+      localStorage.setItem(QUIZ_BEST_KEY, String(percentage));
+    } catch {
+      // Best score still persists for this session if storage is blocked.
+    }
+  }, [phase, percentage, total, bestScore]);
+
   return (
     <section className="min-h-screen bg-[#070707] px-6 md:px-12 py-16 relative overflow-hidden font-poppins">
       <div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-accent-orange/5 blur-3xl" />
-      <div className="pointer-events-none absolute inset-0 opacity-[0.03] bg-[radial-gradient(circle_at_50%_0%,#ffb347_0%,transparent_55%)]" />
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.05]"
+        style={{ background: "radial-gradient(circle at 50% 0%, var(--color-accent-gold) 0%, transparent 55%)" }}
+      />
 
       <div className="relative z-10 mx-auto w-full max-w-3xl">
         <PageHeader
@@ -596,6 +620,12 @@ export default function Quiz() {
                   <span>The archive order is reshuffled on every attempt — no two runs are quite the same.</span>
                 </li>
               </ul>
+
+              {bestScore > 0 && (
+                <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-accent-gold/25 bg-accent-gold/5 px-4 py-2 font-cinzel text-[10px] font-bold uppercase tracking-widest text-accent-gold">
+                  <Trophy size={12} aria-hidden="true" /> Personal best: {bestScore}%
+                </p>
+              )}
 
               <div className="mt-9">
                 <p id="quiz-difficulty-label" className="mb-3 text-xs font-cinzel uppercase tracking-[0.2em] text-accent-gold">
@@ -768,6 +798,10 @@ export default function Quiz() {
               <h2 className="mt-2 font-cinzel text-5xl font-black tracking-wider text-white">{percentage}%</h2>
               <p className="mt-4 font-cinzel text-2xl font-bold tracking-wide text-accent-orange">{rank.title}</p>
               <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-white/55">{rank.note}</p>
+              <p className="mt-3 font-cinzel text-[11px] uppercase tracking-widest text-accent-gold">
+                Personal best: {bestScore}%
+                {percentage >= bestScore && percentage > 0 && " · New record"}
+              </p>
 
               <div className="mx-auto mt-8 grid max-w-md grid-cols-3 gap-3">
                 <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4">

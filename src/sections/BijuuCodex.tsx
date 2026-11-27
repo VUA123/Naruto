@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { ChevronLeft, ChevronRight, Sparkles, Zap } from "lucide-react";
 import { BIJUU_CODEX } from "../data/bijuu";
 import PageHeader from "../components/PageHeader";
+import AnimatedNumber from "../components/AnimatedNumber";
 
 export default function BijuuCodex() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -93,15 +95,17 @@ export default function BijuuCodex() {
               <div className="flex gap-4 mt-8">
                 <button
                   onClick={handlePrev}
+                  aria-label="Previous tailed beast"
                   className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:border-white/30 hover:bg-white/5 transition-colors cursor-pointer"
                 >
-                  ❮
+                  <ChevronLeft size={18} />
                 </button>
                 <button
                   onClick={handleNext}
+                  aria-label="Next tailed beast"
                   className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:border-white/30 hover:bg-white/5 transition-colors cursor-pointer"
                 >
-                  ❯
+                  <ChevronRight size={18} />
                 </button>
               </div>
             </div>
@@ -133,7 +137,7 @@ export default function BijuuCodex() {
                     Host Jinchuriki
                   </span>
                   <p className="text-xs text-white/90 font-semibold font-poppins">
-                    ✦ {activeBijuu.jinchuriki}
+                    <Sparkles size={12} className="mr-1.5 inline text-accent-gold" aria-hidden="true" /> {activeBijuu.jinchuriki}
                   </p>
                 </div>
 
@@ -148,7 +152,7 @@ export default function BijuuCodex() {
                         key={i}
                         className="text-xs bg-white/2 border border-white/5 px-3 py-1 rounded-full text-white/80 font-poppins"
                       >
-                        ⚡ {ability}
+                        <Zap size={11} className="mr-1.5 inline text-accent-gold" aria-hidden="true" /> {ability}
                       </span>
                     ))}
                   </div>
@@ -166,9 +170,10 @@ export default function BijuuCodex() {
                     <span className="text-[10px] font-cinzel text-white/40 tracking-wider block uppercase mb-2">
                       {stat.label}
                     </span>
-                    <span className="text-xl font-bold font-cinzel text-white block mb-2">
-                      {stat.value}
-                    </span>
+                    <AnimatedNumber
+                      value={stat.value}
+                      className="mb-2 block font-cinzel text-xl font-bold text-white"
+                    />
                     <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden">
                       <div
                         className="h-full rounded-full"

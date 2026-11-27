@@ -1,4 +1,4 @@
-export interface Summoning {
+﻿export interface Summoning {
   id: string;
   name: string;
   species: string;
@@ -8,7 +8,7 @@ export interface Summoning {
   description: string;
   abilities: string[];
   color: string;
-  symbol: string;
+  sigil: string;
 }
 
 export interface NinjaTool {
@@ -21,7 +21,7 @@ export interface NinjaTool {
   description: string;
   abilities: string[];
   color: string;
-  symbol: string;
+  sigil: string;
 }
 
 export interface Seal {
@@ -35,7 +35,7 @@ export interface Seal {
   handSeals: string;
   abilities: string[];
   color: string;
-  symbol: string;
+  sigil: string;
 }
 
 export const SUMMONINGS: Summoning[] = [
@@ -49,7 +49,7 @@ export const SUMMONINGS: Summoning[] = [
     description: "The chief toad of Mount Myoboku, Gamabunta is a massive, bad-tempered warrior who wields a giant tantō sword and spits colossal amounts of water and oil.",
     abilities: ["Water Style: Gunshot", "Toad Sword Dance", "Fire Style: Toad Oil Flame Bullet"],
     color: "#ef4444",
-    symbol: "🐸"
+    sigil: "summons"
   },
   {
     id: "katsuyu",
@@ -61,7 +61,7 @@ export const SUMMONINGS: Summoning[] = [
     description: "A gigantic, polite slug residing in the legendary Shikkotsu Forest. Katsuyu can split herself into millions of smaller slugs, allowing her to heal and transmit chakra to entire armies simultaneously.",
     abilities: ["Tongue Tooth Sticky Acid", "Slug Division", "Chakra Share & Cellular Healing"],
     color: "#3b82f6",
-    symbol: "🐚"
+    sigil: "shell"
   },
   {
     id: "manda",
@@ -73,7 +73,7 @@ export const SUMMONINGS: Summoning[] = [
     description: "The colossal, terrifying boss snake of Ryuchi Cave. Manda is notoriously ruthless, violent, and demands hundreds of human sacrifices from his summoner in exchange for combat assistance.",
     abilities: ["Skin Shedding (Decoy)", "Subterranean Ambush", "Supernatural Speed & Constriction"],
     color: "#6d28d9",
-    symbol: "🐍"
+    sigil: "snake"
   },
   {
     id: "enma",
@@ -85,7 +85,7 @@ export const SUMMONINGS: Summoning[] = [
     description: "The loyal companion of the Third Hokage. Enma possesses incredible raw physical power and can transform his body into an indestructible Adamantine Staff that can expand, contract, and form protective cages.",
     abilities: ["Adamantine Staff Transformation", "Staff Clone Prison", "Expert Taijutsu Collaboration"],
     color: "#d97706",
-    symbol: "🐒"
+    sigil: "monkey"
   },
   {
     id: "pakkun",
@@ -97,7 +97,7 @@ export const SUMMONINGS: Summoning[] = [
     description: "A small pug who is the leader of Kakashi's eight Ninken. Pakkun is exceptionally intelligent, can speak human language, and possesses a supernatural sense of smell used for tracking and scouting.",
     abilities: ["Super Scent Tracking", "Voice Copying", "Ninken Hounding Wall Formation"],
     color: "#a8a29e",
-    symbol: "🐶"
+    sigil: "dog"
   },
   {
     id: "kamatari",
@@ -109,7 +109,7 @@ export const SUMMONINGS: Summoning[] = [
     description: "A massive scythe-wielding weasel summoned in combination with Temari's wind style. Kamatari rides the wind currents, decimating entire forests and slicing targets to ribbons in seconds.",
     abilities: ["Wind Style: Sea Dragon", "Instant Cleaving Cyclone", "Forest Logging Strike"],
     color: "#10b981",
-    symbol: "🍃"
+    sigil: "leaf"
   }
 ];
 
@@ -124,7 +124,7 @@ export const NINJA_TOOLS: NinjaTool[] = [
     description: "The most terrifying of the Seven Swords of the Mist. Samehada is a sentient, scale-covered sword that shreds flesh and feeds on the chakra of its opponents, transferring it to its master.",
     abilities: ["Chakra Siphoning", "Fusion with Master", "Sentient Shield & Choice of Master"],
     color: "#6d28d9",
-    symbol: "🦈"
+    sigil: "shark"
   },
   {
     id: "kubikiribocho",
@@ -136,7 +136,7 @@ export const NINJA_TOOLS: NinjaTool[] = [
     description: "A giant broadsword known as the 'Deforming Sword'. It has a unique circle cutout used to decapitate opponents. If chipped or broken, it regenerates itself using the iron extracted from the blood of those it slays.",
     abilities: ["Flesh & Iron Regeneration", "Colossal Slicing Power", "Silent Execution Synchronization"],
     color: "#ef4444",
-    symbol: "⚔️"
+    sigil: "swords"
   },
   {
     id: "bashosen",
@@ -148,7 +148,7 @@ export const NINJA_TOOLS: NinjaTool[] = [
     description: "One of the legendary Treasured Tools of the Sage of Six Paths. It is a large feather fan capable of generating any of the five basic elemental nature transformations in massive bursts, though it consumes lethal amounts of chakra.",
     abilities: ["Five-Element Burst Generation", "Fire, Water, Wind, Earth, Lightning Release", "Wind Storm Shields"],
     color: "#ef4444",
-    symbol: "🪭"
+    sigil: "fan"
   },
   {
     id: "kusanagi",
@@ -160,7 +160,7 @@ export const NINJA_TOOLS: NinjaTool[] = [
     description: "A chokutō sword of peerless craftsmanship. Sasuke's version can easily channel his Chidori lightning chakra to become entirely unblockable, slicing through solid steel and stone like butter.",
     abilities: ["Chakra Flow Conduction", "Indestructible Razor Edge", "Chidori Katana Synchronization"],
     color: "#3b82f6",
-    symbol: "🗡️"
+    sigil: "tools"
   },
   {
     id: "chakrablade",
@@ -172,7 +172,7 @@ export const NINJA_TOOLS: NinjaTool[] = [
     description: "Custom trench knives made of a special metal that absorbs the user's chakra. Asuma infuses them with his Wind chakra, extending the blade's reach with invisible, razor-sharp aura extensions.",
     abilities: ["Wind Nature Enhancement", "Extended Chakra Blades", "Close-quarters Piercing Power"],
     color: "#22c55e",
-    symbol: "👊"
+    sigil: "fist"
   },
   {
     id: "puppets",
@@ -184,7 +184,7 @@ export const NINJA_TOOLS: NinjaTool[] = [
     description: "The classic mechanical puppet trio. Crow acts as the offense (housing hidden blades and poison launchers), Black Ant traps targets, and Salamander provides absolute iron defense.",
     abilities: ["Poison Gas & Dart Launching", "Triple Puppet Joint Ambush", "Salamander Iron Shielding"],
     color: "#eab308",
-    symbol: "🎭"
+    sigil: "mask"
   },
   {
     id: "fuma_shuriken",
@@ -196,7 +196,7 @@ export const NINJA_TOOLS: NinjaTool[] = [
     description: "A massive four-bladed shuriken renowned for its extreme lethality. The blades are collapsible for easy storage and can be thrown with incredible momentum or used in shadow-impersonation decoys.",
     abilities: ["Collapsible Flight Mechanics", "Shadow Shuriken Decoy Combo", "High-velocity Slicing"],
     color: "#a78bfa",
-    symbol: "🥏"
+    sigil: "disc"
   },
   {
     id: "kunai",
@@ -208,7 +208,7 @@ export const NINJA_TOOLS: NinjaTool[] = [
     description: "The quintessential utility tool and weapon of every ninja. A metal dagger used for close-range combat, throwing, carving, climbing, or attaching explosive tags.",
     abilities: ["Close-range Stabbing", "High-accuracy Throwing", "Tag Attachment Utility"],
     color: "#a3a3a3",
-    symbol: "📍"
+    sigil: "pin"
   },
   {
     id: "shuriken",
@@ -220,7 +220,7 @@ export const NINJA_TOOLS: NinjaTool[] = [
     description: "Small star-shaped throwing stars used in rapid succession to distract, disorient, or injure enemies from a distance. The absolute basis of academy throwing training.",
     abilities: ["Rapid Throwing", "Distraction & Cover Fire", "Deflecting Projectiles"],
     color: "#a3a3a3",
-    symbol: "✴️"
+    sigil: "star"
   }
 ];
 
@@ -236,7 +236,7 @@ export const SEALS: Seal[] = [
     description: "The ultimate forbidden sealing technique of the Uzumaki Clan. The summoner calls upon the Shinigami (Death God), who extracts the target's soul and devours it. In exchange, the summoner's soul is also consumed, condemning both to eternal combat inside the Reaper's stomach.",
     abilities: ["Absolute Soul Extraction", "Irreversible Seal", "Deity Binding Pact"],
     color: "#ef4444",
-    symbol: "💀"
+    sigil: "skull"
   },
   {
     id: "shisho_fujin",
@@ -249,7 +249,7 @@ export const SEALS: Seal[] = [
     description: "A high-level sealing formula based on the Uzumaki sealing style, used to seal powerful evil spirits or Tailed Beasts. Minato used two of these seals in a dual configuration to bind the Nine-Tails inside baby Naruto.",
     abilities: ["Tailed Beast Suppression", "Chakra Leakage Filtration (for Host)", "Reinforced Core Lock"],
     color: "#ef4444",
-    symbol: "🌀"
+    sigil: "spiral"
   },
   {
     id: "curse_mark_heaven",
@@ -262,7 +262,7 @@ export const SEALS: Seal[] = [
     description: "A parasitic mark branded by Orochimaru. It feeds off the user's negative emotions and chakra, granting them massive physical power and a demonic Stage 2 transformation, while corroding their mind and binding their soul to Orochimaru's consciousness.",
     abilities: ["Stage 2 Demonic Transformation", "Raw Physical & Chakra Multiplyer", "Orochimaru's Consciousness Anchor"],
     color: "#6d28d9",
-    symbol: "🎯"
+    sigil: "target"
   },
   {
     id: "gogyo_fujin",
@@ -275,7 +275,7 @@ export const SEALS: Seal[] = [
     description: "A seal that blocks the flow of chakra from a Jinchuriki's tailed beast. Orochimaru used this on Naruto during the Chunin Exams, placing an odd-numbered seal over Minato's even-numbered Four Symbols Seal, fully disrupting Naruto's ability to balance or mold his own chakra.",
     abilities: ["Host-Beast Connection Disruption", "Chakra Molding Jamming", "Flow Constriction"],
     color: "#6d28d9",
-    symbol: "🖐️"
+    sigil: "hand"
   },
   {
     id: "iron_armor_seal",
@@ -288,7 +288,7 @@ export const SEALS: Seal[] = [
     description: "The standard sealing technique of the Hidden Cloud Village, used to seal the Eight-Tails Gyūki inside its hosts. Though slightly weaker than the Uzumaki style, it creates a robust and stable Jinchūriki bond.",
     abilities: ["Jinchūriki Stabilization", "Beast Chakra Containment", "Steady Output Control"],
     color: "#d97706",
-    symbol: "🛡️"
+    sigil: "shield"
   },
   {
     id: "shakyo_fujin",
@@ -301,7 +301,7 @@ export const SEALS: Seal[] = [
     description: "A simple, utility-based seal where the user concentrates heat chakra into their fingertip, allowing them to burn characters and messages permanently into any surface, including animal skin, stone, or iron.",
     abilities: ["Indestructible Heat Carving", "Sealed Message Transmission", "Emergency Log Writing"],
     color: "#eab308",
-    symbol: "☝️"
+    sigil: "finger"
   },
   {
     id: "fuka_hoin",
@@ -314,7 +314,7 @@ export const SEALS: Seal[] = [
     description: "A seal used to contain powerful or unquenchable external fires (such as the black flames of Amaterasu). The ninja writes the sealing scroll formula, performs the seals, and draws the fire directly into the paper scroll for containment.",
     abilities: ["Hostile Flame Containment", "Amaterasu Suppression", "Scroll Absorption"],
     color: "#3b82f6",
-    symbol: "📜"
+    sigil: "scroll"
   },
   {
     id: "explosive_tag_seal",
@@ -327,6 +327,6 @@ export const SEALS: Seal[] = [
     description: "The simple, universal seal used to remotely trigger or delay the detonation of an explosive tag. A staple technique of basic Academy combat training.",
     abilities: ["Delayed Detonation Control", "Remote Triggering", "Trap Synchronization"],
     color: "#a3a3a3",
-    symbol: "💥"
+    sigil: "impact"
   }
 ];

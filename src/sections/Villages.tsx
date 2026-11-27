@@ -1,8 +1,9 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { VILLAGE_DATA } from "../data/villages";
-import { Star, Shield, Landmark, Users, Map } from "lucide-react";
+import { Star, Shield, Landmark, Users, Map, Sparkles } from "lucide-react";
 import PageHeader from "../components/PageHeader";
+import Sigil from "../components/Sigil";
 
 interface MapRegion {
   id: string;
@@ -12,7 +13,7 @@ interface MapRegion {
   labelX: number;
   labelY: number;
   label: string;
-  symbol: string;
+  sigil: string;
 }
 
 // Coordinates mapped for a stylized 500x350 tactical map
@@ -25,7 +26,7 @@ const MAP_REGIONS: MapRegion[] = [
     labelX: 110,
     labelY: 100,
     label: "LAND OF EARTH (IWA)",
-    symbol: "🪨"
+    sigil: "stone"
   },
   {
     id: "suna", // Hidden Sand
@@ -35,7 +36,7 @@ const MAP_REGIONS: MapRegion[] = [
     labelX: 110,
     labelY: 260,
     label: "LAND OF WIND (SUNA)",
-    symbol: "⏳"
+    sigil: "sand"
   },
   {
     id: "konoha", // Hidden Leaf
@@ -45,7 +46,7 @@ const MAP_REGIONS: MapRegion[] = [
     labelX: 310,
     labelY: 200,
     label: "LAND OF FIRE (KONOHA)",
-    symbol: "🍃"
+    sigil: "leaf"
   },
   {
     id: "kumo", // Hidden Cloud
@@ -55,7 +56,7 @@ const MAP_REGIONS: MapRegion[] = [
     labelX: 340,
     labelY: 85,
     label: "LAND OF LIGHTNING (KUMO)",
-    symbol: "☁️"
+    sigil: "cloud"
   },
   {
     id: "kiri", // Hidden Mist
@@ -66,7 +67,7 @@ const MAP_REGIONS: MapRegion[] = [
     labelX: 440,
     labelY: 215,
     label: "LAND OF WATER (KIRI)",
-    symbol: "🌫️"
+    sigil: "mist"
   }
 ];
 
@@ -172,7 +173,7 @@ export default function Villages() {
                             : "none",
                         }}
                       >
-                        {region.symbol} {region.label.split(" (")[0]}
+                        {region.label.split(" (")[0]}
                       </text>
                     </g>
                   );
@@ -181,12 +182,12 @@ export default function Villages() {
             </div>
 
             {/* Quick helper legend */}
-            <div className="mt-4 flex gap-4 text-[10px] font-cinzel text-white/30 tracking-widest uppercase">
-              <span>🪨 Earth</span>
-              <span>⏳ Wind</span>
-              <span>🍃 Fire</span>
-              <span>☁️ Lightning</span>
-              <span>🌫️ Water</span>
+            <div className="mt-4 flex flex-wrap gap-4 text-[10px] font-cinzel text-white/35 tracking-widest uppercase">
+              <span className="flex items-center gap-1.5"><Sigil name="stone" size={12} /> Earth</span>
+              <span className="flex items-center gap-1.5"><Sigil name="sand" size={12} /> Wind</span>
+              <span className="flex items-center gap-1.5"><Sigil name="leaf" size={12} /> Fire</span>
+              <span className="flex items-center gap-1.5"><Sigil name="cloud" size={12} /> Lightning</span>
+              <span className="flex items-center gap-1.5"><Sigil name="mist" size={12} /> Water</span>
             </div>
           </div>
 
@@ -204,8 +205,8 @@ export default function Villages() {
                 {/* Header info */}
                 <div className="flex flex-col md:flex-row justify-between md:items-center border-b border-white/5 pb-8 mb-8 gap-4">
                   <div>
-                    <span className="text-[10px] font-cinzel tracking-[0.2em] text-accent-red uppercase font-semibold">
-                      {selectedVillage.symbol} classified intelligence
+                    <span className="flex items-center gap-2 text-[10px] font-cinzel tracking-[0.2em] text-accent-red uppercase font-semibold">
+                      <Sigil name={selectedVillage.sigil} size={12} /> {selectedVillage.symbol} · classified intelligence
                     </span>
                     <h3 className="text-3xl md:text-4xl font-bold font-cinzel tracking-wider text-white mt-1">
                       {selectedVillage.name}
@@ -240,7 +241,7 @@ export default function Villages() {
                         SPECIAL JUTSU NATURE
                       </h4>
                       <p className="text-[11px] bg-white/2 border border-white/5 px-4 py-2.5 rounded-xl font-poppins text-white/80 inline-block font-semibold">
-                        ✦ {selectedVillage.specialty}
+                        <Sparkles size={11} /> {selectedVillage.specialty}
                       </p>
                     </div>
                   </div>

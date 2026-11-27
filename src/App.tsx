@@ -1,8 +1,13 @@
 import { useState, useEffect } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import { useReducedMotion } from "./hooks/useReducedMotion";
+import usePageMeta from "./hooks/usePageMeta";
+import useVillageTheme from "./hooks/useVillageTheme";
 import Lenis from "lenis";
 import Navbar from "./components/Navbar";
+import ScrollProgress from "./components/ScrollProgress";
+import ArchiveOverview from "./components/ArchiveOverview";
 import Hero from "./sections/Hero";
 import ShinobiDirectory from "./sections/ShinobiDirectory";
 import Clans from "./sections/Clans";
@@ -21,6 +26,7 @@ import NotFound from "./sections/NotFound";
 import DetailPage from "./sections/DetailPage";
 import Compare from "./sections/Compare";
 import Quiz from "./sections/Quiz";
+import SavedPage from "./sections/SavedPage";
 import GlossaryIndex from "./sections/GlossaryIndex";
 import DailySpotlight from "./components/DailySpotlight";
 import Glossary from "./components/Glossary";
@@ -59,7 +65,10 @@ export default function App() {
     }
   });
   const navigate = useNavigate();
+  const location = useLocation();
   const reducedMotion = useReducedMotion();
+  usePageMeta(location.pathname);
+  useVillageTheme();
 
   const handleSelectHeroBg = (item: GalleryItem | null) => {
     setCustomHeroBg(item);
@@ -124,15 +133,25 @@ export default function App() {
       {/* Premium custom mouse follow pointer */}
       <Cursor />
 
-      {/* Responsive Glowing Navbar */}
+      {/* Reading progress + responsive glowing navbar */}
+      <ScrollProgress />
       <Navbar />
 
       {/* Reset scroll on route change */}
       <ScrollToTop />
 
       {/* Render Main Section Routes */}
-      <main id="main-content" tabIndex={-1} className="pt-20"> {/* Add top padding for fixed navbar */}
-        <Routes>
+      <main id="main-content" tabIndex={-1} className="pt-20">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={location.pathname}
+            initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
+            transition={{ duration: reducedMotion ? 0 : 0.28, ease: "easeOut" }}
+            className="min-h-[60vh]"
+          >
+            <Routes location={location}>
           <Route 
             path="/" 
             element={
@@ -143,6 +162,7 @@ export default function App() {
                   onResetBg={handleResetHeroBg}
                 />
                 <DailySpotlight />
+                <ArchiveOverview />
               </>
             } 
           />
@@ -165,6 +185,7 @@ export default function App() {
           <Route path="/arsenal/:id" element={<DetailPage />} />
           <Route path="/quiz" element={<Quiz />} />
           <Route path="/compare" element={<Compare />} />
+          <Route path="/saved" element={<SavedPage />} />
           <Route path="/glossary" element={<GlossaryIndex />} />
           <Route path="/glossary/:term" element={<DetailPage kind="Glossary" />} />
           <Route 
@@ -178,7 +199,9 @@ export default function App() {
           />
           <Route path="/gallery/:id" element={<DetailPage kind="Gallery" />} />
           <Route path="*" element={<NotFound />} />
-        </Routes>
+            </Routes>
+          </motion.div>
+        </AnimatePresence>
       </main>
 
       {/* Persistent global Glossary dictionary helper */}

@@ -3,7 +3,14 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown, BookOpen, Search } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import GlobalSearch from "./GlobalSearch";
-import { VILLAGE_THEMES } from "../data/themes";
+import Sigil from "./Sigil";
+import {
+  getVillageTheme,
+  hexToRgbTriplet,
+  VILLAGE_THEMES,
+  VILLAGE_THEME_EVENT,
+  VILLAGE_THEME_STORAGE_KEY,
+} from "../data/themes";
 
 const PRIMARY_NAV_ITEMS = [
   { id: "/", label: "Home" },
@@ -22,7 +29,8 @@ const COMPENDIUM_NAV_ITEMS = [
   { id: "/battles", label: "Epic Battles" },
   { id: "/compare", label: "Compare Shinobi" },
   { id: "/quiz", label: "Ninja Quiz" },
-  { id: "/gallery", label: "Gallery" }
+  { id: "/gallery", label: "Gallery" },
+  { id: "/saved", label: "Saved Records" }
 ];
 
 export default function Navbar() {
@@ -34,15 +42,27 @@ export default function Navbar() {
   const activePath = location.pathname;
 
   const [activeTheme, setActiveTheme] = useState(() => {
-    return localStorage.getItem("ninja-village-theme") || "Leaf";
+    try {
+      return getVillageTheme(localStorage.getItem(VILLAGE_THEME_STORAGE_KEY)).name;
+    } catch {
+      return VILLAGE_THEMES[0].name;
+    }
   });
 
   const applyTheme = (themeName: string) => {
-    const theme = VILLAGE_THEMES.find(t => t.name === themeName) || VILLAGE_THEMES[0];
-    document.documentElement.style.setProperty("--color-accent-orange", theme.color);
-    document.documentElement.style.setProperty("--color-accent-gold", theme.secondary);
-    localStorage.setItem("ninja-village-theme", themeName);
-    setActiveTheme(themeName);
+    const theme = getVillageTheme(themeName);
+    const root = document.documentElement.style;
+    root.setProperty("--color-accent-orange", theme.color);
+    root.setProperty("--color-accent-gold", theme.secondary);
+    root.setProperty("--accent-rgb", hexToRgbTriplet(theme.color));
+    root.setProperty("--accent-secondary-rgb", hexToRgbTriplet(theme.secondary));
+    try {
+      localStorage.setItem(VILLAGE_THEME_STORAGE_KEY, theme.name);
+    } catch {
+      // Theme still applies for this session if storage is unavailable.
+    }
+    setActiveTheme(theme.name);
+    window.dispatchEvent(new Event(VILLAGE_THEME_EVENT));
   };
 
   useEffect(() => {
@@ -92,7 +112,7 @@ export default function Navbar() {
             onClick={() => setMobileMenuOpen(false)}
             className="flex shrink-0 items-center gap-3 group"
           >
-            <span className="font-cinzel text-accent-orange font-black text-2xl tracking-wider transition-all duration-300 group-hover:text-accent-gold drop-shadow-[0_0_10px_rgba(255,122,24,0.3)]">
+            <span className="font-cinzel text-accent-orange font-black text-2xl tracking-wider transition-all duration-300 group-hover:text-accent-gold accent-text-glow">
               NINJA
             </span>
             <span className="font-cinzel text-white text-base tracking-[0.25em] border-l border-white/20 pl-3">
@@ -223,7 +243,7 @@ export default function Navbar() {
                       isActive ? "bg-white/10 border border-white/20" : "opacity-40 hover:opacity-100"
                     }`}
                   >
-                    {t.symbol}
+                    <Sigil name={t.sigil} size={13} style={{ color: isActive ? t.color : undefined }} />
                   </motion.button>
                 );
               })}
@@ -282,7 +302,7 @@ export default function Navbar() {
                     aria-current={activePath === item.id ? "page" : undefined}
                     className={`font-cinzel text-lg tracking-widest uppercase block ${
                       activePath === item.id
-                        ? "text-accent-orange font-bold drop-shadow-[0_0_8px_rgba(255,122,24,0.3)]"
+                        ? "text-accent-orange font-bold accent-text-glow"
                         : "text-white/70 hover:text-white"
                     }`}
                   >
@@ -312,7 +332,7 @@ export default function Navbar() {
                     aria-current={activePath === item.id ? "page" : undefined}
                     className={`font-cinzel text-sm tracking-wider uppercase block ${
                       activePath === item.id
-                        ? "text-accent-orange font-bold drop-shadow-[0_0_8px_rgba(255,122,24,0.3)]"
+                        ? "text-accent-orange font-bold accent-text-glow"
                         : "text-white/50 hover:text-white"
                     }`}
                   >
@@ -342,7 +362,7 @@ export default function Navbar() {
                           isActive ? "bg-white/10 border border-white/20" : "opacity-40"
                         }`}
                       >
-                        {t.symbol}
+                        <Sigil name={t.sigil} size={13} style={{ color: isActive ? t.color : undefined }} />
                       </button>
                     );
                   })}

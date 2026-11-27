@@ -219,7 +219,7 @@ export default function Glossary() {
                 aria-label="Close definition"
                 className="absolute top-4 right-4 w-10 h-10 rounded-full border border-white/5 hover:bg-white/5 transition-colors flex items-center justify-center text-white/60 hover:text-white cursor-pointer z-20"
               >
-                ✕
+                <X size={14} aria-hidden="true" />
               </button>
 
               {/* Icon / Design Accent */}

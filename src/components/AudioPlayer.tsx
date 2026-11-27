@@ -144,7 +144,7 @@ export default function AudioPlayer() {
       onClick={handleToggle}
       className={`fixed bottom-6 left-6 z-30 w-14 h-14 rounded-full flex items-center justify-center shadow-lg cursor-pointer border group transition-all duration-300 ${
         isPlaying
-          ? "bg-[#111111]/80 border-accent-orange/40 text-accent-orange shadow-[0_0_15px_rgba(255,122,24,0.15)]"
+          ? "accent-box-glow bg-[#111111]/80 border-accent-orange/40 text-accent-orange"
           : "bg-[#111111]/80 border-white/5 text-white/50 hover:text-white"
       }`}
     >

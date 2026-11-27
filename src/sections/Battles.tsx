@@ -3,9 +3,12 @@ import { motion } from "framer-motion";
 import { EPIC_BATTLES } from "../data/battles";
 import { Trophy, MapPin, Swords, Sparkles } from "lucide-react";
 import PageHeader from "../components/PageHeader";
+import AnimatedNumber from "../components/AnimatedNumber";
+import usePointerSpotlight from "../hooks/usePointerSpotlight";
 
 export default function Battles() {
   const [activeBattleId, setActiveBattleId] = useState(EPIC_BATTLES[0].id);
+  const spotlight = usePointerSpotlight();
 
   const selectedBattle = EPIC_BATTLES.find((b) => b.id === activeBattleId) || EPIC_BATTLES[0];
   const [f1, f2] = selectedBattle.fighters;
@@ -24,7 +27,7 @@ export default function Battles() {
         <PageHeader
           eyebrow="Battle Archive"
           title={<>ICONIC <span className="text-accent-orange">CLASHES</span></>}
-          subtitle="TALE OF THE TAPE AND HISTORIC RECORDS OF THE GREATEST FIGHTS"
+          subtitle="Tale of the tape and historic records of the greatest fights."
           align="left"
         />
 
@@ -38,7 +41,7 @@ export default function Battles() {
                 onClick={() => setActiveBattleId(battle.id)}
                 className={`px-5 py-3 font-cinzel text-xs font-bold tracking-widest uppercase rounded-full border transition-all duration-300 whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? "border-accent-orange bg-accent-orange/10 text-accent-orange shadow-[0_0_15px_rgba(255,122,24,0.15)]"
+                    ? "accent-box-glow border-accent-orange bg-accent-orange/10 text-accent-orange"
                     : "border-white/5 text-white/45 hover:text-white hover:border-white/10 bg-white/2"
                 }`}
               >
@@ -84,7 +87,10 @@ export default function Battles() {
             {/* Side by side fighter cards */}
             <div className="grid grid-cols-1 md:grid-cols-11 gap-4 items-center">
               {/* Fighter 1 Card */}
-              <div className="md:col-span-5 glass-panel rounded-3xl p-6 border border-white/5 relative overflow-hidden flex flex-col items-center text-center group transition-colors hover:border-white/10 h-72 justify-center">
+              <div
+                className="pointer-spotlight glass-panel relative flex h-72 flex-col items-center justify-center overflow-hidden rounded-3xl border border-white/5 p-6 text-center transition-colors group hover:border-white/10 md:col-span-5"
+                {...spotlight}
+              >
                 {/* Glow BG */}
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
                   style={{ background: `radial-gradient(circle at center, ${f1.color}12 0%, transparent 70%)` }}
@@ -118,13 +124,16 @@ export default function Battles() {
 
               {/* Glowing VS Portal */}
               <div className="md:col-span-1 flex justify-center py-4 md:py-0">
-                <div className="w-12 h-12 rounded-full border border-accent-orange/40 bg-accent-orange/5 flex items-center justify-center font-cinzel font-black italic text-accent-orange text-lg shadow-[0_0_20px_rgba(255,122,24,0.2)] animate-pulse">
+                <div className="accent-box-glow flex h-12 w-12 animate-pulse items-center justify-center rounded-full border border-accent-orange/40 bg-accent-orange/5 font-cinzel text-lg font-black italic text-accent-orange">
                   VS
                 </div>
               </div>
 
               {/* Fighter 2 Card */}
-              <div className="md:col-span-5 glass-panel rounded-3xl p-6 border border-white/5 relative overflow-hidden flex flex-col items-center text-center group transition-colors hover:border-white/10 h-72 justify-center">
+              <div
+                className="pointer-spotlight glass-panel relative flex h-72 flex-col items-center justify-center overflow-hidden rounded-3xl border border-white/5 p-6 text-center transition-colors group hover:border-white/10 md:col-span-5"
+                {...spotlight}
+              >
                 {/* Glow BG */}
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
                   style={{ background: `radial-gradient(circle at center, ${f2.color}12 0%, transparent 70%)` }}
@@ -169,8 +178,8 @@ export default function Battles() {
                   return (
                     <div key={stat.id} className="grid grid-cols-12 gap-3 items-center">
                       {/* Fighter 1 Stat Value (Left aligned) */}
-                      <div className="col-span-1 text-right text-xs font-bold font-mono" style={{ color: f1.color }}>
-                        {val1}
+                      <div className="col-span-1 text-right text-xs font-bold" style={{ color: f1.color }}>
+                        <AnimatedNumber value={val1} />
                       </div>
 
                       {/* Fighter 1 Left-aligned progress bar */}
@@ -201,8 +210,8 @@ export default function Battles() {
                       </div>
 
                       {/* Fighter 2 Stat Value (Right aligned) */}
-                      <div className="col-span-1 text-left text-xs font-bold font-mono" style={{ color: f2.color }}>
-                        {val2}
+                      <div className="col-span-1 text-left text-xs font-bold" style={{ color: f2.color }}>
+                        <AnimatedNumber value={val2} />
                       </div>
                     </div>
                   );

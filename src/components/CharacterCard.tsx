@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Shinobi } from "../data/shinobi";
-import { Sparkles, MapPin, Award } from "lucide-react";
+import { ArrowRight, Sparkles, MapPin, Award, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 
@@ -45,11 +45,15 @@ export default function CharacterCard({ shinobi }: CharacterCardProps) {
     // Map mouse position to degree rotations
     setRotateX(-(mouseY / (height / 2)) * 10);
     setRotateY((mouseX / (width / 2)) * 10);
+    card.style.setProperty("--spot-x", `${(e.clientX - rect.left) / width * 100}%`);
+    card.style.setProperty("--spot-y", `${(e.clientY - rect.top) / height * 100}%`);
   };
 
   const handleMouseLeave = () => {
     setRotateX(0);
     setRotateY(0);
+    cardRef.current?.style.setProperty("--spot-x", "50%");
+    cardRef.current?.style.setProperty("--spot-y", "50%");
   };
 
   return (
@@ -73,7 +77,7 @@ export default function CharacterCard({ shinobi }: CharacterCardProps) {
           transform: `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
           transition: "transform 0.1s ease-out",
         }}
-        className="glass-panel-glow relative rounded-2xl h-[420px] p-6 flex flex-col justify-between overflow-hidden cursor-pointer group"
+        className="glass-panel-glow pointer-spotlight relative flex h-[420px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl p-6 group"
       >
         {/* Glow Background Effect */}
         <div
@@ -153,7 +157,9 @@ export default function CharacterCard({ shinobi }: CharacterCardProps) {
         {/* Click to expand hover hint */}
         <div className="flex justify-between items-center text-[10px] text-white/30 font-cinzel tracking-widest pt-2 border-t border-white/5 mt-3">
           <span>CLAN: {shinobi.clan.toUpperCase()}</span>
-          <span className="text-accent-orange group-hover:animate-pulse">DETAILS ➔</span>
+          <span className="flex items-center gap-1 text-accent-orange group-hover:animate-pulse">
+            DETAILS <ArrowRight size={11} aria-hidden="true" />
+          </span>
         </div>
       </motion.div>
 
@@ -182,14 +188,14 @@ export default function CharacterCard({ shinobi }: CharacterCardProps) {
                 aria-label="Close character details"
                 className="absolute top-4 right-4 w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-colors text-white/70 hover:text-white cursor-pointer"
               >
-                ✕
+                <X size={16} aria-hidden="true" />
               </button>
 
               {/* Modal Banner decoration */}
               <div
                 className="h-3 bg-gradient-to-r"
                 style={{
-                  backgroundImage: `linear-gradient(to right, ${shinobi.color}, #ffb347)`,
+                  backgroundImage: `linear-gradient(to right, ${shinobi.color}, var(--color-accent-gold))`,
                 }}
               />
 
@@ -266,7 +272,7 @@ export default function CharacterCard({ shinobi }: CharacterCardProps) {
                           key={i}
                           className="text-xs bg-white/5 border border-white/10 px-3 py-1 rounded-full text-white/80 font-poppins"
                         >
-                          ✦ {spec}
+                          <Sparkles size={10} aria-hidden="true" /> {spec}
                         </span>
                       ))}
                     </div>
@@ -297,7 +303,7 @@ export default function CharacterCard({ shinobi }: CharacterCardProps) {
                               transition={{ duration: 0.8, ease: "easeOut" }}
                               className="h-full bg-gradient-to-r"
                               style={{
-                                backgroundImage: `linear-gradient(to right, ${shinobi.color}, #ffb347)`,
+                                backgroundImage: `linear-gradient(to right, ${shinobi.color}, var(--color-accent-gold))`,
                               }}
                             />
                           </div>
@@ -314,7 +320,7 @@ export default function CharacterCard({ shinobi }: CharacterCardProps) {
                   onClick={() => setIsOpen(false)}
                   className="inline-flex items-center gap-2 text-[10px] font-cinzel tracking-widest uppercase text-accent-orange hover:text-white transition-colors border-t border-white/5 pt-5 w-full"
                 >
-                  Open full dossier ➔
+                  Open full dossier <ArrowRight size={13} aria-hidden="true" />
                 </Link>
               </div>
             </motion.div>

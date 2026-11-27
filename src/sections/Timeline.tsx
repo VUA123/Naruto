@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+﻿import { motion } from "framer-motion";
 import { Clock, ShieldAlert, Flag, Zap, Award, Users, Swords, Flame, Skull, Eye } from "lucide-react";
 import PageHeader from "../components/PageHeader";
 
@@ -194,7 +194,7 @@ export default function Timeline() {
                     <div className="flex justify-between items-start mb-4">
                       <div>
                         <span className="text-[10px] font-cinzel tracking-[0.2em] font-bold block mb-1" style={{ color: node.color }}>
-                          {node.era.toUpperCase()} ➔ {node.date.toUpperCase()}
+                          {node.era.toUpperCase()} — {node.date.toUpperCase()}
                         </span>
                         <h3 className="font-cinzel text-xl font-bold text-white tracking-wider group-hover:text-accent-orange transition-colors">
                           {node.title}

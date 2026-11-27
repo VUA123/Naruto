@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Eye, RefreshCw, Zap } from "lucide-react";
 import PageHeader from "../components/PageHeader";
@@ -133,7 +133,7 @@ export default function Dojutsu() {
         <div className="mb-24">
           <div className="text-center mb-12">
             <span className="text-xs font-cinzel text-accent-gold tracking-widest uppercase block mb-2">
-              01 ➔ Interactive Training Ground
+              01 — Interactive Training Ground
             </span>
             <h3 className="text-3xl font-bold font-cinzel text-white tracking-wider">
               SHARĪNGAN EVOLUTION SIMULATOR
@@ -271,7 +271,7 @@ export default function Dojutsu() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 space-y-6 order-2 lg:order-1">
             <span className="text-xs font-cinzel text-accent-gold tracking-widest uppercase block">
-              02 ➔ The Gentle Visual Sight
+              02 — The Gentle Visual Sight
             </span>
             <h3 className="text-3xl font-bold font-cinzel text-white tracking-wider uppercase">
               THE BYAKUGAN (ALL-SEEING WHITE EYE)
@@ -312,7 +312,7 @@ export default function Dojutsu() {
                   : "bg-white/5 border-white/10 text-white/60 hover:text-white"
               }`}
             >
-              {byakuganActive ? "✔ Byakugan Active" : "Activate Byakugan"}
+              {byakuganActive ? "Byakugan Active" : "Activate Byakugan"}
             </button>
           </div>
 

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { SHINOBI_ROSTER } from "../data/shinobi";
 import CharacterCard from "../components/CharacterCard";
 import PageHeader from "../components/PageHeader";
+import Sigil from "../components/Sigil";
 import { Search, SlidersHorizontal, ChevronDown } from "lucide-react";
 
 const TEAM_MAPPING: Record<string, string> = {
@@ -43,12 +44,12 @@ const TEAM_MAPPING: Record<string, string> = {
 };
 
 const CHAKRA_NATURES = [
-  { name: "All Natures", symbol: "☯️", color: "#a3a3a3" },
-  { name: "Fire", symbol: "🔥", color: "#ef4444" },
-  { name: "Wind", symbol: "🍃", color: "#22c55e" },
-  { name: "Lightning", symbol: "⚡", color: "#eab308" },
-  { name: "Earth", symbol: "🪨", color: "#a78bfa" },
-  { name: "Water", symbol: "💧", color: "#3b82f6" }
+  { name: "All Natures", sigil: "all", color: "#a3a3a3" },
+  { name: "Fire", sigil: "fire", color: "#ef4444" },
+  { name: "Wind", sigil: "wind", color: "#22c55e" },
+  { name: "Lightning", sigil: "lightning", color: "#eab308" },
+  { name: "Earth", sigil: "earth", color: "#a78bfa" },
+  { name: "Water", sigil: "water", color: "#3b82f6" }
 ];
 
 export default function ShinobiDirectory() {
@@ -166,7 +167,7 @@ export default function ShinobiDirectory() {
                 onChange={(e) => setRankFilter(e.target.value)}
                 className="w-full bg-[#111111] border border-white/10 rounded-xl py-3 pl-4 pr-10 text-sm font-poppins text-white focus:outline-none focus:border-accent-orange/50 transition-colors appearance-none cursor-pointer"
                 style={{
-                  borderColor: rankFilter !== "All Ranks" ? "#ff7a18" : ""
+                  borderColor: rankFilter !== "All Ranks" ? "var(--color-accent-orange)" : ""
                 }}
               >
                 <option value="All Ranks">All Ranks</option>
@@ -188,7 +189,7 @@ export default function ShinobiDirectory() {
                 onChange={(e) => setTeamFilter(e.target.value)}
                 className="w-full bg-[#111111] border border-white/10 rounded-xl py-3 pl-4 pr-10 text-sm font-poppins text-white focus:outline-none focus:border-accent-orange/50 transition-colors appearance-none cursor-pointer"
                 style={{
-                  borderColor: teamFilter !== "All Squads" ? "#ff7a18" : ""
+                  borderColor: teamFilter !== "All Squads" ? "var(--color-accent-orange)" : ""
                 }}
               >
                 <option value="All Squads">All Squads</option>
@@ -224,7 +225,7 @@ export default function ShinobiDirectory() {
                   boxShadow: isActive ? `0 0 15px ${nature.color}20` : "none"
                 }}
               >
-                <span>{nature.symbol}</span>
+                <Sigil name={nature.sigil} size={12} />
                 <span>{nature.name}</span>
               </motion.button>
             );

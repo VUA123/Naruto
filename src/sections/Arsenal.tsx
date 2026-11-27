@@ -1,8 +1,9 @@
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SUMMONINGS, NINJA_TOOLS, SEALS } from "../data/arsenal";
-import { Search, ShieldAlert, User, Award, Compass, Key } from "lucide-react";
+import { Search, ShieldAlert, User, Award, Compass, Key, Lock, Sparkles, Zap } from "lucide-react";
 import PageHeader from "../components/PageHeader";
+import Sigil from "../components/Sigil";
 
 export default function Arsenal() {
   const [activeTab, setActiveTab] = useState<"summons" | "tools" | "seals">("summons");
@@ -70,9 +71,9 @@ export default function Arsenal() {
   };
 
   const tabs = [
-    { id: "summons", label: "Summoning Contracts", icon: "🐸" },
-    { id: "tools", label: "Ninja Tools & Gear", icon: "🗡️" },
-    { id: "seals", label: "Fūinjutsu (Seals)", icon: "🌀" }
+    { id: "summons", label: "Summoning Contracts", sigil: "summons" },
+    { id: "tools", label: "Ninja Tools & Gear", sigil: "tools" },
+    { id: "seals", label: "Fūinjutsu (Seals)", sigil: "spiral" }
   ];
 
   return (
@@ -81,7 +82,7 @@ export default function Arsenal() {
         <PageHeader
           eyebrow="Ninja Arsenal"
           title={<>NINJA <span className="text-accent-orange">ARSENAL</span></>}
-          subtitle="SACRED SUMMONS, ANCIENT ARTIFACTS, AND FORBIDDEN SEALING TECHNIQUES"
+          subtitle="Sacred summons, ancient artifacts, and forbidden sealing techniques."
           align="left"
         />
 
@@ -102,7 +103,7 @@ export default function Arsenal() {
                     : "border-transparent text-white/50 hover:text-white hover:bg-white/2"
                 }`}
               >
-                <span>{tab.icon}</span>
+                <Sigil name={tab.sigil} size={15} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -186,7 +187,7 @@ export default function Arsenal() {
                           {item.name}
                         </h3>
                       </div>
-                      <span className="text-3xl select-none">{item.symbol}</span>
+                      <Sigil name={item.sigil} size={30} style={{ color: item.color }} />
                     </div>
 
                     {/* Details Column */}
@@ -224,7 +225,7 @@ export default function Arsenal() {
                             key={ability}
                             className="text-[9px] bg-white/2 border border-white/10 px-1.5 py-0.5 rounded text-white/70 font-poppins whitespace-nowrap"
                           >
-                            ✦ {ability}
+                            <Sparkles size={10} aria-hidden="true" /> {ability}
                           </span>
                         ))}
                       </div>
@@ -274,7 +275,7 @@ export default function Arsenal() {
                           {item.japaneseName}
                         </span>
                       </div>
-                      <span className="text-3xl select-none">{item.symbol}</span>
+                      <Sigil name={item.sigil} size={30} style={{ color: item.color }} />
                     </div>
 
                     {/* Details Column */}
@@ -302,7 +303,7 @@ export default function Arsenal() {
                             key={ability}
                             className="text-[9px] bg-white/2 border border-white/10 px-1.5 py-0.5 rounded text-white/70 font-poppins whitespace-nowrap"
                           >
-                            ⚡ {ability}
+                            <Zap size={10} aria-hidden="true" /> {ability}
                           </span>
                         ))}
                       </div>
@@ -352,7 +353,7 @@ export default function Arsenal() {
                           {item.japaneseName}
                         </span>
                       </div>
-                      <span className="text-3xl select-none">{item.symbol}</span>
+                      <Sigil name={item.sigil} size={30} style={{ color: item.color }} />
                     </div>
 
                     {/* Details Column */}
@@ -385,7 +386,7 @@ export default function Arsenal() {
                             key={ability}
                             className="text-[9px] bg-white/2 border border-white/10 px-1.5 py-0.5 rounded text-white/70 font-poppins whitespace-nowrap"
                           >
-                            🔒 {ability}
+                            <Lock size={10} aria-hidden="true" /> {ability}
                           </span>
                         ))}
                       </div>

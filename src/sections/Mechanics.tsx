@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Flame, Droplet, Zap, Wind, Mountain, Eye, Sparkles, Shield, Compass } from "lucide-react";
 import PageHeader from "../components/PageHeader";
@@ -96,7 +96,7 @@ export default function Mechanics() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-24">
           <div className="lg:col-span-5 space-y-6">
             <span className="text-xs font-cinzel text-accent-gold tracking-widest uppercase block">
-              01 ➔ The Source of Power
+              01 — The Source of Power
             </span>
             <h3 className="text-3xl font-bold font-cinzel text-white tracking-wider">
               WHAT IS CHAKRA?
@@ -158,15 +158,15 @@ export default function Mechanics() {
                 </div>
               </div>
 
-              <span className="text-2xl font-bold font-cinzel text-white/30 my-4">➔</span>
+              <span className="my-4 block text-2xl font-bold font-cinzel text-white/30" aria-hidden="true">→</span>
 
               <motion.div
                 animate={{
                   scale: [1, 1.05, 1],
                   boxShadow: [
-                    "0 0 20px rgba(255,122,24,0.1)",
-                    "0 0 40px rgba(255,122,24,0.3)",
-                    "0 0 20px rgba(255,122,24,0.1)",
+                    "0 0 20px rgb(var(--accent-rgb) / 0.1)",
+                    "0 0 40px rgb(var(--accent-rgb) / 0.3)",
+                    "0 0 20px rgb(var(--accent-rgb) / 0.1)",
                   ],
                 }}
                 transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
@@ -183,7 +183,7 @@ export default function Mechanics() {
         <div className="mb-24">
           <div className="text-center mb-12">
             <span className="text-xs font-cinzel text-accent-gold tracking-widest uppercase block mb-2">
-              02 ➔ Classifications of Combat
+              02 — Classifications of Combat
             </span>
             <h3 className="text-3xl font-bold font-cinzel text-white tracking-wider">
               THE THREE JUTSU TYPES
@@ -245,7 +245,7 @@ export default function Mechanics() {
         <div className="mb-12">
           <div className="text-center mb-12">
             <span className="text-xs font-cinzel text-accent-gold tracking-widest uppercase block mb-2">
-              03 ➔ The Elemental Cycle
+              03 — The Elemental Cycle
             </span>
             <h3 className="text-3xl font-bold font-cinzel text-white tracking-wider">
               FIVE CHAKRA NATURES
@@ -345,7 +345,7 @@ export default function Mechanics() {
                     <div className="grid grid-cols-2 gap-4 mb-6">
                       <div className="bg-white/2 rounded-xl p-3 border border-white/5">
                         <span className="text-[9px] font-cinzel text-green-400 tracking-wider block uppercase mb-1">
-                          ✔ Strong Against
+                          Strong Against
                         </span>
                         <span className="font-cinzel text-xs text-white font-bold tracking-wider">
                           {selectedElement.strongAgainst} Release
@@ -353,7 +353,7 @@ export default function Mechanics() {
                       </div>
                       <div className="bg-white/2 rounded-xl p-3 border border-white/5">
                         <span className="text-[9px] font-cinzel text-red-400 tracking-wider block uppercase mb-1">
-                          ✖ Weak Against
+                          Weak Against
                         </span>
                         <span className="font-cinzel text-xs text-white font-bold tracking-wider">
                           {selectedElement.weakAgainst} Release

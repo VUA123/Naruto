@@ -5,7 +5,10 @@ import { ArrowLeftRight, Crown, MapPin, Shuffle, Sparkles, Swords } from "lucide
 import { SHINOBI_ROSTER } from "../data/shinobi";
 import type { Shinobi } from "../data/shinobi";
 import { useReducedMotion } from "../hooks/useReducedMotion";
+import usePointerSpotlight from "../hooks/usePointerSpotlight";
 import PageHeader from "../components/PageHeader";
+import AnimatedNumber from "../components/AnimatedNumber";
+import ShareButton from "../components/ShareButton";
 
 type StatKey = keyof Shinobi["stats"];
 
@@ -56,6 +59,7 @@ interface FighterCardProps {
 
 function FighterCard({ fighter, side, reducedMotion }: FighterCardProps) {
   const [imgError, setImgError] = useState(false);
+  const spotlight = usePointerSpotlight();
   const initials = getInitials(fighter.name);
   const detailAlign = side === "right" ? "md:justify-end" : "md:justify-start";
 
@@ -64,7 +68,8 @@ function FighterCard({ fighter, side, reducedMotion }: FighterCardProps) {
       initial={reducedMotion ? false : { opacity: 0, x: side === "left" ? -18 : 18 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: reducedMotion ? 0 : 0.45, ease: "easeOut" }}
-      className="glass-panel-glow relative h-full rounded-3xl border border-white/5 p-6 md:p-8 overflow-hidden"
+      className="glass-panel-glow pointer-spotlight relative h-full overflow-hidden rounded-3xl border border-white/5 p-6 md:p-8"
+      {...spotlight}
     >
       <div
         aria-hidden="true"
@@ -285,6 +290,7 @@ export default function Compare() {
             >
               <Shuffle size={14} aria-hidden="true" /> Random matchup
             </button>
+            <ShareButton label="Share matchup" />
           </div>
         </div>
 
@@ -297,7 +303,7 @@ export default function Compare() {
               initial={reducedMotion ? false : { opacity: 0, scale: 0.6 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: reducedMotion ? 0 : 0.4, delay: reducedMotion ? 0 : 0.15 }}
-              className="flex h-14 w-14 items-center justify-center rounded-full border border-accent-orange/40 bg-accent-orange/5 font-cinzel text-lg font-black italic text-accent-orange shadow-[0_0_20px_rgba(255,122,24,0.2)]"
+              className="accent-box-glow flex h-14 w-14 items-center justify-center rounded-full border border-accent-orange/40 bg-accent-orange/5 font-cinzel text-lg font-black italic text-accent-orange"
             >
               VS
             </motion.div>
@@ -335,7 +341,7 @@ export default function Compare() {
                       }`}
                     >
                       {leftLeads && <Crown size={10} aria-hidden="true" />}
-                      {leftValue}
+                      <AnimatedNumber value={leftValue} />
                     </span>
                   </div>
 
@@ -356,7 +362,7 @@ export default function Compare() {
                       className="h-full rounded-full"
                       style={{
                         background: leftLeads
-                          ? `linear-gradient(to left, ${left.color}, #ffb347)`
+                          ? `linear-gradient(to left, ${left.color}, var(--color-accent-gold))`
                           : `${left.color}99`,
                       }}
                     />
@@ -392,7 +398,7 @@ export default function Compare() {
                       className="h-full rounded-full"
                       style={{
                         background: rightLeads
-                          ? `linear-gradient(to right, ${right.color}, #ffb347)`
+                          ? `linear-gradient(to right, ${right.color}, var(--color-accent-gold))`
                           : `${right.color}99`,
                       }}
                     />
@@ -404,7 +410,7 @@ export default function Compare() {
                         rightLeads ? "text-accent-gold" : "text-white/50"
                       }`}
                     >
-                      {rightValue}
+                      <AnimatedNumber value={rightValue} />
                       {rightLeads && <Crown size={10} aria-hidden="true" />}
                     </span>
                   </div>
@@ -430,29 +436,33 @@ export default function Compare() {
               <p className="font-poppins text-[10px] uppercase tracking-widest text-white/35">
                 {left.name} · Total
               </p>
-              <p className="mt-1 font-cinzel text-2xl font-black text-white">{leftTotal}</p>
+              <AnimatedNumber value={leftTotal} className="mt-1 block font-cinzel text-2xl font-black text-white" />
             </div>
             <div className="rounded-xl border border-white/5 bg-white/2 p-4">
               <p className="font-poppins text-[10px] uppercase tracking-widest text-white/35">
                 {left.name} · Average
               </p>
-              <p className="mt-1 font-cinzel text-2xl font-black text-white">
-                {leftAverage.toFixed(1)}
-              </p>
+              <AnimatedNumber
+                value={leftAverage}
+                decimals={1}
+                className="mt-1 block font-cinzel text-2xl font-black text-white"
+              />
             </div>
             <div className="rounded-xl border border-white/5 bg-white/2 p-4">
               <p className="font-poppins text-[10px] uppercase tracking-widest text-white/35">
                 {right.name} · Total
               </p>
-              <p className="mt-1 font-cinzel text-2xl font-black text-white">{rightTotal}</p>
+              <AnimatedNumber value={rightTotal} className="mt-1 block font-cinzel text-2xl font-black text-white" />
             </div>
             <div className="rounded-xl border border-white/5 bg-white/2 p-4">
               <p className="font-poppins text-[10px] uppercase tracking-widest text-white/35">
                 {right.name} · Average
               </p>
-              <p className="mt-1 font-cinzel text-2xl font-black text-white">
-                {rightAverage.toFixed(1)}
-              </p>
+              <AnimatedNumber
+                value={rightAverage}
+                decimals={1}
+                className="mt-1 block font-cinzel text-2xl font-black text-white"
+              />
             </div>
           </div>
           <p className="mt-5 flex items-center gap-2 font-poppins text-sm text-white/75">

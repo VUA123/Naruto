@@ -1,8 +1,10 @@
 import { lazy, Suspense, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { ChevronDown, Image as ImageIcon } from "lucide-react";
+import { ArrowRight, ChevronDown, Image as ImageIcon, X } from "lucide-react";
 import type { GalleryItem } from "../data/gallery";
 import { useReducedMotion } from "../hooks/useReducedMotion";
+import useVillageTheme from "../hooks/useVillageTheme";
+import Sigil from "../components/Sigil";
 
 const SharinganScene = lazy(() => import("../components/SharinganScene"));
 
@@ -15,6 +17,8 @@ interface HeroProps {
 export default function Hero({ onExploreClick, customBg, onResetBg }: HeroProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reducedMotion = useReducedMotion();
+  const theme = useVillageTheme();
+  const accentColor = customBg?.color ?? theme.color;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -33,10 +37,8 @@ export default function Hero({ onExploreClick, customBg, onResetBg }: HeroProps)
       color: string;
     }> = [];
 
-    // Use selected gallery item colors or fallback to default Valley of the End palette
-    const colors = customBg 
-      ? [customBg.color, "#ffb347", "#ffffff"]
-      : ["#d62828", "#ffb347", "#ffffff"];
+    // Gallery artwork takes precedence; otherwise the active village sets the palette.
+    const colors = [customBg?.color ?? theme.color, theme.secondary, "#ffffff"];
 
     const resizeCanvas = () => {
       canvas.width = window.innerWidth;
@@ -63,15 +65,40 @@ export default function Hero({ onExploreClick, customBg, onResetBg }: HeroProps)
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       
       particles.forEach((p) => {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fillStyle = p.color;
+        ctx.strokeStyle = p.color;
         ctx.globalAlpha = p.opacity;
-        
-        ctx.shadowBlur = 10;
+        ctx.shadowBlur = theme.name === "Mist" ? 16 : 10;
         ctx.shadowColor = p.color;
-        
-        ctx.fill();
+
+        if (theme.name === "Leaf") {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(Math.PI / 4);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size * 2, p.size * 0.7, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        } else if (theme.name === "Sand") {
+          ctx.fillRect(p.x, p.y, p.size * 1.8, p.size * 1.8);
+        } else if (theme.name === "Cloud") {
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x + p.size, p.y - p.size * 3);
+          ctx.stroke();
+        } else if (theme.name === "Stone") {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y - p.size * 1.5);
+          ctx.lineTo(p.x + p.size * 1.4, p.y + p.size);
+          ctx.lineTo(p.x - p.size * 1.4, p.y + p.size);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
 
         if (!reducedMotion) {
           p.y += p.speedY;
@@ -105,18 +132,16 @@ export default function Hero({ onExploreClick, customBg, onResetBg }: HeroProps)
       window.removeEventListener("resize", handleResize);
       cancelAnimationFrame(animationFrameId);
     };
-  }, [customBg, reducedMotion]);
+  }, [customBg, reducedMotion, theme]);
 
   return (
     <section
       id="hero"
-      className="relative w-full h-screen flex flex-col justify-center items-center overflow-hidden transition-all duration-1000"
+      className="relative flex h-[calc(100vh-5rem)] min-h-[34rem] w-full flex-col items-center justify-center overflow-hidden transition-all duration-1000"
       style={{
-        // If a custom background is chosen, we blend a glowing gradient color into the dark background
+        // Blend the active village / gallery accent into the dark base.
         backgroundColor: "#070707",
-        backgroundImage: customBg 
-          ? `radial-gradient(circle at center, ${customBg.color}15 0%, #070707 75%)`
-          : "none"
+        backgroundImage: `radial-gradient(circle at center, ${accentColor}${customBg ? "15" : "0d"} 0%, #070707 75%)`,
       }}
     >
       {/* Cinematic Full-screen Background Image with transition */}
@@ -132,16 +157,16 @@ export default function Hero({ onExploreClick, customBg, onResetBg }: HeroProps)
       {/* HTML5 Dynamic Chakra Particles Canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none z-0" />
 
-      {/* Large Glowing Watermark Symbol (Changes based on selection!) */}
-      <div 
-        className="absolute text-[15rem] md:text-[25rem] select-none pointer-events-none opacity-5 font-bold transition-all duration-1000 z-0 animate-[pulse_6s_infinite]"
+      {/* Large glowing sigil watermark (changes with the selected artwork) */}
+      <div
+        className="pointer-events-none absolute z-0 h-[15rem] w-[15rem] select-none opacity-5 transition-all duration-1000 md:h-[25rem] md:w-[25rem] animate-[pulse_6s_infinite]"
         style={{
-          color: customBg ? customBg.color : "#d62828",
-          textShadow: customBg ? `0 0 100px ${customBg.color}` : "none",
-          display: customBg?.image ? "none" : "block"
+          color: accentColor,
+          filter: `drop-shadow(0 0 60px ${accentColor})`,
+          display: customBg?.image ? "none" : "block",
         }}
       >
-        {customBg ? customBg.symbol : "⚔️"}
+        <Sigil name={customBg?.sigil ?? "swords"} size="100%" strokeWidth={0.5} />
       </div>
 
       {/* Interactive 3D Sharingan (lazy loaded, hidden on small screens) */}
@@ -185,7 +210,7 @@ export default function Hero({ onExploreClick, customBg, onResetBg }: HeroProps)
               }}
               className="ml-2 pl-2 border-l border-white/10 hover:text-white font-bold cursor-pointer"
             >
-              RESET ✕
+              RESET <X size={10} aria-hidden="true" />
             </button>
           </motion.div>
         ) : null}
@@ -203,8 +228,8 @@ export default function Hero({ onExploreClick, customBg, onResetBg }: HeroProps)
           <h2 
             className="font-cinzel text-xl md:text-3xl font-bold tracking-[0.4em] uppercase mb-8 transition-colors duration-1000"
             style={{
-              color: customBg ? customBg.color : "#d62828",
-              textShadow: customBg ? `0 0 15px ${customBg.color}50` : `0 0 10px rgba(214,40,40,0.3)`
+              color: accentColor,
+              textShadow: `0 0 15px ${accentColor}50`,
             }}
           >
             {customBg ? customBg.title : "NINJA CHRONICLES"}
@@ -233,19 +258,17 @@ export default function Hero({ onExploreClick, customBg, onResetBg }: HeroProps)
           whileTap={{ scale: 0.98 }}
           className="glass-panel text-white font-cinzel text-sm tracking-widest px-8 py-4 rounded-full font-bold relative group overflow-hidden cursor-pointer"
           style={{
-            borderColor: customBg ? `${customBg.color}50` : "rgba(214, 40, 40, 0.3)",
-            boxShadow: customBg ? `0 0 20px ${customBg.color}15` : "0 0 15px rgba(214, 40, 40, 0.1)"
+            borderColor: `${accentColor}50`,
+            boxShadow: `0 0 20px ${accentColor}15`,
           }}
         >
           <div 
             className="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-300"
             style={{
-              backgroundImage: customBg 
-                ? `linear-gradient(to right, ${customBg.color}, #ffb347)`
-                : "linear-gradient(to right, #d62828, #ffb347)"
+              backgroundImage: `linear-gradient(to right, ${accentColor}, ${theme.secondary})`
             }}
           />
-          ENTER THE ROSTER ➔
+          ENTER THE ROSTER <ArrowRight size={16} aria-hidden="true" />
         </motion.button>
       </div>
 
