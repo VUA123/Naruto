@@ -1,7 +1,10 @@
-import { useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { ChevronDown, Image as ImageIcon } from "lucide-react";
-import type { GalleryItem } from "./Gallery";
+import type { GalleryItem } from "../data/gallery";
+import { useReducedMotion } from "../hooks/useReducedMotion";
+
+const SharinganScene = lazy(() => import("../components/SharinganScene"));
 
 interface HeroProps {
   onExploreClick: () => void;
@@ -11,6 +14,7 @@ interface HeroProps {
 
 export default function Hero({ onExploreClick, customBg, onResetBg }: HeroProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -68,30 +72,40 @@ export default function Hero({ onExploreClick, customBg, onResetBg }: HeroProps)
         ctx.shadowColor = p.color;
         
         ctx.fill();
-        
-        p.y += p.speedY;
-        p.x += p.speedX;
-        
-        if (p.y < -10) {
-          p.y = canvas.height + 10;
-          p.x = Math.random() * canvas.width;
+
+        if (!reducedMotion) {
+          p.y += p.speedY;
+          p.x += p.speedX;
+
+          if (p.y < -10) {
+            p.y = canvas.height + 10;
+            p.x = Math.random() * canvas.width;
+          }
         }
       });
       
       ctx.shadowBlur = 0;
-      animationFrameId = requestAnimationFrame(drawParticles);
+      if (!reducedMotion) {
+        animationFrameId = requestAnimationFrame(drawParticles);
+      }
     };
 
-    window.addEventListener("resize", resizeCanvas);
+    const handleResize = () => {
+      resizeCanvas();
+      createParticles();
+      drawParticles();
+    };
+
+    window.addEventListener("resize", handleResize);
     resizeCanvas();
     createParticles();
     drawParticles();
 
     return () => {
-      window.removeEventListener("resize", resizeCanvas);
+      window.removeEventListener("resize", handleResize);
       cancelAnimationFrame(animationFrameId);
     };
-  }, [customBg]);
+  }, [customBg, reducedMotion]);
 
   return (
     <section
@@ -130,12 +144,28 @@ export default function Hero({ onExploreClick, customBg, onResetBg }: HeroProps)
         {customBg ? customBg.symbol : "⚔️"}
       </div>
 
+      {/* Interactive 3D Sharingan (lazy loaded, hidden on small screens) */}
+      <div className="absolute right-[-9rem] top-1/2 -translate-y-1/2 w-[34rem] h-[34rem] opacity-25 pointer-events-none hidden lg:block z-0">
+        <Suspense fallback={null}>
+          <SharinganScene />
+        </Suspense>
+      </div>
+
       {/* Cinematic Vignette Overlay */}
       <div className="absolute inset-0 bg-radial-vignette pointer-events-none z-10" />
 
       {/* Hero content */}
       <div className="relative z-20 text-center px-6 max-w-5xl flex flex-col items-center">
         
+        {/* Consistent archive eyebrow */}
+        <div className="flex items-center gap-3 mb-6" aria-hidden="true">
+          <span className="h-px w-10 bg-gradient-to-r from-transparent to-accent-orange/70" />
+          <span className="text-[10px] font-cinzel font-bold tracking-[0.35em] uppercase text-accent-gold">
+            Interactive Shinobi Archive
+          </span>
+          <span className="h-px w-10 bg-gradient-to-l from-transparent to-accent-orange/70" />
+        </div>
+
         {/* State Badge: Will of fire or active custom background lore */}
         {customBg && customBg.id !== "valley" ? (
           <motion.div
@@ -186,7 +216,7 @@ export default function Hero({ onExploreClick, customBg, onResetBg }: HeroProps)
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 0.7, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="font-poppins text-sm md:text-base text-white/80 max-w-xl leading-relaxed mb-10 text-center"
+          className="font-poppins text-sm md:text-base text-white/65 max-w-2xl leading-[1.9] mb-10 text-center"
         >
           {customBg 
             ? customBg.description 
@@ -220,14 +250,16 @@ export default function Hero({ onExploreClick, customBg, onResetBg }: HeroProps)
       </div>
 
       {/* Down Scroll Indicator */}
-      <motion.div
-        animate={{ y: [0, 8, 0] }}
-        transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 text-white/30 hover:text-white transition-colors cursor-pointer"
+      <motion.button
+        type="button"
+        animate={reducedMotion ? { y: 0 } : { y: [0, 8, 0] }}
+        transition={reducedMotion ? { duration: 0 } : { repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
         onClick={onExploreClick}
+        aria-label="Scroll to the shinobi directory"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 text-white/30 hover:text-white transition-colors cursor-pointer"
       >
         <ChevronDown size={28} />
-      </motion.div>
+      </motion.button>
     </section>
   );
 }

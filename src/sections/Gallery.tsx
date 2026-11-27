@@ -1,72 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Eye, ShieldAlert } from "lucide-react";
-
-export interface GalleryItem {
-  id: string;
-  title: string;
-  category: string;
-  description: string;
-  symbol: string;
-  color: string;
-  image?: string;
-}
-
-export const GALLERY_ITEMS: GalleryItem[] = [
-  {
-    id: "valley",
-    title: "Valley of the End",
-    category: "Environments",
-    description: "The legendary gorge where Hashirama Senju and Madara Uchiha engaged in their epoch-ending duel, co-founding the cycle of fate which Sasuke and Naruto would eventually break.",
-    symbol: "⚔️",
-    color: "#d62828",
-    image: "/Gallery/The Valley of the end.jpg"
-  },
-  {
-    id: "monument",
-    title: "Hokage Rock Monument",
-    category: "Structures",
-    description: "The massive cliffside overlooking Konohagakure, carved with the faces of all who have served as Hokage. A symbol of leadership and protection.",
-    symbol: "🪨",
-    color: "#ffb347",
-    image: "/Gallery/Hokage Rock Monument.jpg"
-  },
-  {
-    id: "rasengan",
-    title: "Rasengan vs Chidori",
-    category: "Techniques",
-    description: "The ultimate clash of ideals: Naruto's spiraling wind sphere of cooperation versus Sasuke's piercing lightning blade of isolated vengeance.",
-    symbol: "🌀",
-    color: "#ff7a18",
-    image: "/Gallery/Rasengan vs Chidori.jpg"
-  },
-  {
-    id: "sharingan",
-    title: "Mangekyō Sharingan",
-    category: "Dojutsu",
-    description: "An advanced form of the Sharingan awakened by experiencing deep loss. Possesses god-like techniques but gradually blinds the user.",
-    symbol: "👁️",
-    color: "#6d28d9",
-    image: "/Gallery/Mangekyō Sharingan.jpg"
-  },
-  {
-    id: "will",
-    title: "The Will of Fire",
-    category: "Ideology",
-    description: "The spiritual belief that the entire village is like a large family unit, and every Leaf shinobi must love, trust, and protect the next generation.",
-    symbol: "🔥",
-    color: "#ff7a18",
-    image: "/Gallery/The will of fire.jpg"
-  },
-  {
-    id: "akatsuki",
-    title: "Akatsuki Red Cloud",
-    category: "Symbols",
-    description: "The symbol of the rogue organization dedicated to collecting all Tailed Beasts. The red cloud represents the rain of blood that fell in their home country.",
-    symbol: "☁️",
-    color: "#d62828"
-  }
-];
+import { useReducedMotion } from "../hooks/useReducedMotion";
+import PageHeader from "../components/PageHeader";
+import { GALLERY_ITEMS } from "../data/gallery";
+import type { GalleryItem } from "../data/gallery";
 
 interface GalleryProps {
   onSelectBackground: (item: GalleryItem | null) => void;
@@ -75,6 +13,16 @@ interface GalleryProps {
 
 export default function Gallery({ onSelectBackground, activeBgId }: GalleryProps) {
   const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);
+  const reducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (!selectedItem) return;
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelectedItem(null);
+    };
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [selectedItem]);
 
   const handleSetBackground = (item: GalleryItem) => {
     onSelectBackground(item);
@@ -87,19 +35,12 @@ export default function Gallery({ onSelectBackground, activeBgId }: GalleryProps
       <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/5 to-transparent" />
 
       <div className="max-w-7xl mx-auto relative z-10">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <span className="text-[10px] font-cinzel text-accent-orange tracking-[0.3em] uppercase block mb-3">
-            Visual Archive
-          </span>
-          <h2 className="text-4xl md:text-5xl font-black font-cinzel tracking-wider text-white mb-4">
-            LEGENDARY ENCOUNTERS
-          </h2>
-          <div className="w-24 h-[1px] bg-gradient-to-r from-transparent via-accent-orange to-transparent mx-auto mb-6" />
-          <p className="text-sm text-white/50 max-w-xl mx-auto font-poppins leading-relaxed">
-            Peruse our collection of abstract visual symbols representing the most historic clashes, philosophies, and monuments of the Ninja world.
-          </p>
-        </div>
+        <PageHeader
+          eyebrow="Visual Archive"
+          title="LEGENDARY ENCOUNTERS"
+          subtitle="Peruse our collection of abstract visual symbols representing the most historic clashes, philosophies, and monuments of the Ninja world."
+          align="center"
+        />
 
         {/* Gallery Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -108,8 +49,17 @@ export default function Gallery({ onSelectBackground, activeBgId }: GalleryProps
             return (
               <motion.div
                 key={item.id}
-                whileHover={{ y: -6 }}
+                whileHover={{ y: reducedMotion ? 0 : -6 }}
                 onClick={() => setSelectedItem(item)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    setSelectedItem(item);
+                  }
+                }}
+                role="button"
+                tabIndex={0}
+                aria-label={`Open dossier for ${item.title}`}
                 className={`glass-panel rounded-2xl overflow-hidden h-80 relative cursor-pointer group border flex flex-col justify-between p-8 transition-colors ${
                   isActive ? "border-accent-orange" : "border-white/5"
                 }`}
@@ -174,11 +124,19 @@ export default function Gallery({ onSelectBackground, activeBgId }: GalleryProps
       {/* Lightbox / Details Modal */}
       <AnimatePresence>
         {selectedItem && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070707]/90 backdrop-blur-md">
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070707]/90 backdrop-blur-md"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) setSelectedItem(null);
+            }}
+          >
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="gallery-detail-title"
+              initial={{ opacity: 0, scale: reducedMotion ? 1 : 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
+              exit={{ opacity: 0, scale: reducedMotion ? 1 : 0.9 }}
               className="glass-panel-glow w-full max-w-lg rounded-2xl overflow-hidden relative p-8 md:p-10"
               style={{
                 backgroundImage: selectedItem.image ? `linear-gradient(to bottom, rgba(7,7,7,0.85), rgba(7,7,7,0.95)), url(${selectedItem.image})` : "none",
@@ -188,7 +146,9 @@ export default function Gallery({ onSelectBackground, activeBgId }: GalleryProps
             >
               {/* Close Button */}
               <button
+                type="button"
                 onClick={() => setSelectedItem(null)}
+                aria-label="Close gallery details"
                 className="absolute top-4 right-4 w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-colors text-white/70 hover:text-white cursor-pointer"
               >
                 ✕
@@ -209,7 +169,7 @@ export default function Gallery({ onSelectBackground, activeBgId }: GalleryProps
                   {selectedItem.category}
                 </span>
 
-                <h3 className="text-2xl font-bold font-cinzel text-white tracking-wider mb-4">
+                <h3 id="gallery-detail-title" className="text-2xl font-bold font-cinzel text-white tracking-wider mb-4">
                   {selectedItem.title}
                 </h3>
 

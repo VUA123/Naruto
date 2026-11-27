@@ -173,5 +173,55 @@ export const EPIC_BATTLES: Battle[] = [
         stats: { ninjutsu: 99, taijutsu: 98, genjutsu: 90, intelligence: 95, stamina: 99 }
       }
     ]
+  },
+  {
+    id: "new_team_seven",
+    title: "The Shadow of the Previous Generation",
+    conflict: "Boruto Uzumaki & Sarada Uchiha vs. Naruto Uzumaki",
+    era: "Boruto Era",
+    location: "Konohagakure Training Grounds",
+    description: "In a heated training clash, Boruto and Sarada challenge the Seventh Hokage himself. Naruto's overwhelming experience and Kurama-enhanced reflexes dwarf the youngsters, but Boruto's scientific ninja tool gives him a fleeting opening. The fight exposes both the promise and the impatience of the next generation.",
+    victor: "Naruto Uzumaki",
+    fighters: [
+      {
+        name: "Boruto Uzumaki",
+        avatarId: "boruto",
+        color: "#3b82f6",
+        form: "Scientific Ninja Tool & Vanishing Rasengan",
+        stats: { ninjutsu: 82, taijutsu: 74, genjutsu: 40, intelligence: 84, stamina: 70 }
+      },
+      {
+        name: "Naruto Uzumaki",
+        avatarId: "naruto",
+        color: "#ff7a18",
+        form: "Seventh Hokage / Kurama Chakra Mode",
+        stats: { ninjutsu: 95, taijutsu: 92, genjutsu: 35, intelligence: 78, stamina: 100 }
+      }
+    ]
+  },
+  {
+    id: "karma_awakening",
+    title: "The Awakening of the Karma",
+    conflict: "Boruto Uzumaki vs. Kawaki",
+    era: "Boruto Era (Kara Invasion)",
+    location: "Outskirts of Konohagakure",
+    description: "Two carriers of the Ōtsutsuki Karma collide as Boruto attempts to stop Kawaki's assault on the village. Kawaki's fully manifested seal lets him phase through attacks and unleash devastating shockwaves, while Boruto's partially awakened Karma answers with a surge of blue chakra. The duel ends only when both seals begin to overload.",
+    victor: "Draw",
+    fighters: [
+      {
+        name: "Boruto Uzumaki",
+        avatarId: "boruto",
+        color: "#60a5fa",
+        form: "Partial Karma Awakening",
+        stats: { ninjutsu: 90, taijutsu: 84, genjutsu: 42, intelligence: 82, stamina: 80 }
+      },
+      {
+        name: "Kawaki",
+        avatarId: "kawaki",
+        color: "#6d28d9",
+        form: "Full Karma Manifestation",
+        stats: { ninjutsu: 88, taijutsu: 96, genjutsu: 35, intelligence: 72, stamina: 94 }
+      }
+    ]
   }
 ];

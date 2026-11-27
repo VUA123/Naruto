@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Flame, Droplet, Zap, Wind, Mountain, Eye, Sparkles, Shield, Compass } from "lucide-react";
+import PageHeader from "../components/PageHeader";
 
 interface ElementData {
   id: string;
@@ -84,19 +85,12 @@ export default function Mechanics() {
   return (
     <section className="py-12 px-6 md:px-12 bg-[#070707] min-h-screen">
       <div className="max-w-6xl mx-auto">
-        {/* Title */}
-        <div className="text-center mb-16">
-          <span className="text-[10px] font-cinzel text-accent-orange tracking-[0.3em] uppercase block mb-3">
-            Shinobi Fundamentals
-          </span>
-          <h2 className="text-4xl md:text-5xl font-black font-cinzel tracking-wider text-white mb-4">
-            CHAKRA & JUTSU MECHANICS
-          </h2>
-          <div className="w-24 h-[1px] bg-gradient-to-r from-transparent via-accent-orange to-transparent mx-auto mb-6" />
-          <p className="text-sm text-white/50 max-w-xl mx-auto font-poppins leading-relaxed">
-            For those new to the world of Naruto, this guide explains the mystical physics, energy systems, and disciplines that every shinobi must master.
-          </p>
-        </div>
+        <PageHeader
+          eyebrow="Shinobi Fundamentals"
+          title={<>CHAKRA & JUTSU MECHANICS</>}
+          subtitle="For those new to the world of Naruto, this guide explains the mystical physics, energy systems, and disciplines that every shinobi must master."
+          align="center"
+        />
 
         {/* Part 1: What is Chakra? */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-24">

@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SHINOBI_ROSTER } from "../data/shinobi";
 import CharacterCard from "../components/CharacterCard";
+import PageHeader from "../components/PageHeader";
 import { Search, SlidersHorizontal, ChevronDown } from "lucide-react";
 
 const TEAM_MAPPING: Record<string, string> = {
@@ -116,15 +117,12 @@ export default function ShinobiDirectory() {
   return (
     <section id="shinobi" className="py-24 px-6 md:px-12 bg-[#070707] border-t border-white/5 relative">
       <div className="max-w-7xl mx-auto">
-        {/* Header Block */}
-        <div className="text-left mb-16">
-          <h2 className="text-4xl md:text-5xl font-black font-cinzel tracking-wider text-white mb-4 drop-shadow-[0_0_8px_rgba(255,122,24,0.5)]">
-            SHINOBI <span className="text-accent-orange">DIRECTORY</span>
-          </h2>
-          <p className="text-xs text-white/50 font-poppins tracking-[0.2em] uppercase">
-            DATABASE OF LEGENDARY NINJA ACROSS THE FIVE GREAT NATIONS
-          </p>
-        </div>
+        <PageHeader
+          eyebrow="Shinobi Registry"
+          title={<>SHINOBI <span className="text-accent-orange">DIRECTORY</span></>}
+          subtitle="Database of legendary ninja across the five great nations"
+          icon={<Search size={18} />}
+        />
 
         {/* Filter and Search Controls bar */}
         <div className="flex flex-col lg:flex-row gap-4 mb-12 items-center bg-[#111111]/50 p-2 rounded-2xl border border-white/5">

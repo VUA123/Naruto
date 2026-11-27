@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { EPIC_BATTLES } from "../data/battles";
 import { Trophy, MapPin, Swords, Sparkles } from "lucide-react";
+import PageHeader from "../components/PageHeader";
 
 export default function Battles() {
   const [activeBattleId, setActiveBattleId] = useState(EPIC_BATTLES[0].id);
@@ -20,15 +21,12 @@ export default function Battles() {
   return (
     <section id="epic-battles" className="py-24 px-6 md:px-12 bg-[#070707] relative overflow-hidden min-h-screen">
       <div className="max-w-7xl mx-auto">
-        {/* Header Block */}
-        <div className="text-left mb-16">
-          <h2 className="text-4xl md:text-5xl font-black font-cinzel tracking-wider text-white mb-4 drop-shadow-[0_0_8px_rgba(255,122,24,0.5)]">
-            ICONIC <span className="text-accent-orange">CLASHES</span>
-          </h2>
-          <p className="text-xs text-white/50 font-poppins tracking-[0.2em] uppercase">
-            TALE OF THE TAPE AND HISTORIC RECORDS OF THE GREATEST FIGHTS
-          </p>
-        </div>
+        <PageHeader
+          eyebrow="Battle Archive"
+          title={<>ICONIC <span className="text-accent-orange">CLASHES</span></>}
+          subtitle="TALE OF THE TAPE AND HISTORIC RECORDS OF THE GREATEST FIGHTS"
+          align="left"
+        />
 
         {/* Battle selector pills */}
         <div className="flex gap-2.5 overflow-x-auto pb-4 mb-12 scrollbar-none border-b border-white/5">

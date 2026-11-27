@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { BIJUU_CODEX } from "../data/bijuu";
+import PageHeader from "../components/PageHeader";
 
 export default function BijuuCodex() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -21,19 +22,12 @@ export default function BijuuCodex() {
       <div className="absolute top-0 left-1/3 w-[1px] h-full bg-white/2 pointer-events-none hidden lg:block" />
 
       <div className="max-w-7xl mx-auto relative z-10">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <span className="text-[10px] font-cinzel text-accent-purple tracking-[0.3em] uppercase block mb-3">
-            Primordial Forces
-          </span>
-          <h2 className="text-4xl md:text-5xl font-black font-cinzel tracking-wider text-white mb-4">
-            TAILED BEASTS (BIJUU) CODEX
-          </h2>
-          <div className="w-24 h-[1px] bg-gradient-to-r from-transparent via-accent-purple to-transparent mx-auto mb-6" />
-          <p className="text-sm text-white/50 max-w-xl mx-auto font-poppins leading-relaxed">
-            Unleash the archives of the ancient chakra monsters. Traverse through the data files from the One-Tail up to the primordial Ten-Tails progenitor.
-          </p>
-        </div>
+        <PageHeader
+          eyebrow="Tailed Beast Codex"
+          title="TAILED BEASTS (BIJUU) CODEX"
+          subtitle="Unleash the archives of the ancient chakra monsters. Traverse through the data files from the One-Tail up to the primordial Ten-Tails progenitor."
+          align="center"
+        />
 
         {/* Selection Bar Tabs */}
         <div className="flex flex-wrap gap-2 justify-center mb-12 max-w-4xl mx-auto">

@@ -1,14 +1,28 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { BookOpen, X, Search, Sparkles } from "lucide-react";
 import { GLOSSARY_DATA } from "../data/glossary";
 import type { GlossaryTerm } from "../data/glossary";
+import { useReducedMotion } from "../hooks/useReducedMotion";
 
 export default function Glossary() {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedTerm, setSelectedTerm] = useState<GlossaryTerm | null>(null);
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("All");
+  const reducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        if (selectedTerm) setSelectedTerm(null);
+        else setIsOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [isOpen, selectedTerm]);
 
   const categories = ["All", "General", "Jutsu", "Ranks", "World"];
 
@@ -48,15 +62,19 @@ export default function Glossary() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsOpen(false)}
+              role="presentation"
               className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 cursor-pointer"
             />
 
             {/* Sidebar Container */}
             <motion.div
-              initial={{ x: "100%" }}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Shinobi dictionary"
+              initial={{ x: reducedMotion ? 0 : "100%" }}
               animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
+              exit={{ x: reducedMotion ? 0 : "100%" }}
+              transition={reducedMotion ? { duration: 0 } : { type: "spring", damping: 25, stiffness: 200 }}
               className="fixed right-0 top-0 bottom-0 w-full max-w-md bg-[#070707]/95 border-l border-white/5 z-50 flex flex-col h-full shadow-2xl p-6 md:p-8"
               data-lenis-prevent
             >
@@ -76,7 +94,9 @@ export default function Glossary() {
                   </div>
                 </div>
                 <button
+                  type="button"
                   onClick={() => setIsOpen(false)}
+                  aria-label="Close dictionary"
                   className="w-10 h-10 rounded-full border border-white/5 hover:bg-white/5 transition-colors flex items-center justify-center text-white/60 hover:text-white cursor-pointer"
                 >
                   <X size={18} />
@@ -119,8 +139,17 @@ export default function Glossary() {
                     key={item.term}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: Math.min(index * 0.04, 0.4) }}
+                    transition={{ delay: reducedMotion ? 0 : Math.min(index * 0.04, 0.4) }}
                     onClick={() => setSelectedTerm(item)}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        setSelectedTerm(item);
+                      }
+                    }}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Read definition of ${item.term}`}
                     className="bg-white/2 rounded-xl p-4 border border-white/5 relative group hover:border-white/10 transition-colors cursor-pointer hover:bg-white/4"
                   >
                     {/* Tiny category pill */}
@@ -167,21 +196,27 @@ export default function Glossary() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedTerm(null)}
+              role="presentation"
               className="absolute inset-0 cursor-pointer"
             />
 
             {/* Modal Body */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="glossary-term-title"
+              initial={{ opacity: 0, scale: reducedMotion ? 1 : 0.9, y: reducedMotion ? 0 : 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              transition={{ type: "spring", damping: 25, stiffness: 220 }}
+              exit={{ opacity: 0, scale: reducedMotion ? 1 : 0.9, y: reducedMotion ? 0 : 20 }}
+              transition={reducedMotion ? { duration: 0 } : { type: "spring", damping: 25, stiffness: 220 }}
               className="glass-panel-glow w-full h-full max-w-full max-h-full rounded-xl overflow-hidden relative p-6 md:p-10 bg-[#0c0c0c]/95 border border-white/10 shadow-2xl z-10 flex flex-col"
               data-lenis-prevent
             >
               {/* Close Button */}
               <button
+                type="button"
                 onClick={() => setSelectedTerm(null)}
+                aria-label="Close definition"
                 className="absolute top-4 right-4 w-10 h-10 rounded-full border border-white/5 hover:bg-white/5 transition-colors flex items-center justify-center text-white/60 hover:text-white cursor-pointer z-20"
               >
                 ✕
@@ -195,7 +230,7 @@ export default function Glossary() {
                 <span className="text-[10px] font-cinzel text-accent-gold tracking-[0.3em] uppercase block mb-1">
                   {selectedTerm.category}
                 </span>
-                <h3 className="text-2xl md:text-3xl font-bold font-cinzel text-white tracking-widest uppercase">
+                <h3 id="glossary-term-title" className="text-2xl md:text-3xl font-bold font-cinzel text-white tracking-widest uppercase">
                   {selectedTerm.term}
                 </h3>
                 <div className="w-16 h-[1px] bg-gradient-to-r from-transparent via-accent-orange to-transparent mt-3" />

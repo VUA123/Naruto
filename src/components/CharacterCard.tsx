@@ -1,7 +1,9 @@
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Shinobi } from "../data/shinobi";
 import { Sparkles, MapPin, Award } from "lucide-react";
+import { Link } from "react-router-dom";
+import { useReducedMotion } from "../hooks/useReducedMotion";
 
 interface CharacterCardProps {
   shinobi: Shinobi;
@@ -13,6 +15,16 @@ export default function CharacterCard({ shinobi }: CharacterCardProps) {
   const [rotateY, setRotateY] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
   const [imgError, setImgError] = useState(false);
+  const reducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [isOpen]);
   const initials = shinobi.name
     .replace(/\(.*?\)/g, " ")
     .trim()
@@ -44,9 +56,18 @@ export default function CharacterCard({ shinobi }: CharacterCardProps) {
     <>
       <motion.div
         ref={cardRef}
-        onMouseMove={handleMouseMove}
+        onMouseMove={reducedMotion ? undefined : handleMouseMove}
         onMouseLeave={handleMouseLeave}
         onClick={() => setIsOpen(true)}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            setIsOpen(true);
+          }
+        }}
+        role="button"
+        tabIndex={0}
+        aria-label={`Open dossier for ${shinobi.name}`}
         style={{
           transformStyle: "preserve-3d",
           transform: `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
@@ -139,16 +160,26 @@ export default function CharacterCard({ shinobi }: CharacterCardProps) {
       {/* Expanded Modal */}
       <AnimatePresence>
         {isOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070707]/90 backdrop-blur-md">
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070707]/90 backdrop-blur-md"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) setIsOpen(false);
+            }}
+          >
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby={`character-detail-${shinobi.id}`}
+              initial={{ opacity: 0, scale: reducedMotion ? 1 : 0.9, y: reducedMotion ? 0 : 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              exit={{ opacity: 0, scale: reducedMotion ? 1 : 0.9, y: reducedMotion ? 0 : 20 }}
               className="glass-panel-glow w-full max-w-2xl rounded-2xl overflow-hidden relative"
             >
               {/* Close Button */}
               <button
+                type="button"
                 onClick={() => setIsOpen(false)}
+                aria-label="Close character details"
                 className="absolute top-4 right-4 w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-colors text-white/70 hover:text-white cursor-pointer"
               >
                 ✕
@@ -199,7 +230,7 @@ export default function CharacterCard({ shinobi }: CharacterCardProps) {
                       >
                         {shinobi.rank}
                       </span>
-                      <h2 className="text-3xl font-bold font-cinzel tracking-wider text-white">
+                      <h2 id={`character-detail-${shinobi.id}`} className="text-3xl font-bold font-cinzel tracking-wider text-white">
                         {shinobi.name}
                       </h2>
                     </div>
@@ -275,6 +306,16 @@ export default function CharacterCard({ shinobi }: CharacterCardProps) {
                     </div>
                   </div>
                 </div>
+              </div>
+
+              <div className="px-8 md:px-10 pb-8 md:pb-10 -mt-4">
+                <Link
+                  to={`/shinobi/${shinobi.id}`}
+                  onClick={() => setIsOpen(false)}
+                  className="inline-flex items-center gap-2 text-[10px] font-cinzel tracking-widest uppercase text-accent-orange hover:text-white transition-colors border-t border-white/5 pt-5 w-full"
+                >
+                  Open full dossier ➔
+                </Link>
               </div>
             </motion.div>
           </div>

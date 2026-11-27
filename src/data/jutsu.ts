@@ -142,5 +142,61 @@ export const JUTSU_DATA: Jutsu[] = [
     creator: "Hashirama Senju",
     description: "A titanic Wood Release jutsu requiring Sage Mode. Hashirama summons a colossal, wooden statue of a multi-armed deity that dwarfs even the Tailed Beasts. Armed with thousands of moving arms, it can deliver a barrage of physical blows capable of stripping Kurama's armor and obliterating mountain ranges.",
     notableUsers: ["Hashirama Senju"]
+  },
+  // Boruto Era — techniques of the next generation
+  {
+    id: "vanishing_rasengan",
+    name: "Vanishing Rasengan",
+    japaneseName: "消えた螺旋丸",
+    rank: "A",
+    type: "Ninjutsu",
+    element: "Lightning",
+    creator: "Boruto Uzumaki",
+    description: "Boruto's signature variation of the Rasengan, created by injecting Lightning Release into the sphere. The added chakra nature destabilizes the technique after impact, causing it to vanish from sight just before it detonates — making it nearly impossible to defend against.",
+    notableUsers: ["Boruto Uzumaki"]
+  },
+  {
+    id: "rasenrengan",
+    name: "Rasenrengan (Spiral Linked Sphere)",
+    japaneseName: "螺旋連丸",
+    rank: "A",
+    type: "Ninjutsu",
+    element: "Wind",
+    creator: "Boruto Uzumaki",
+    description: "A compact, rapid-fire evolution of the Rasengan that Boruto compresses to the size of a marble and throws in a relentless barrage. Its small size hides tremendous rotational force and makes it deceptively fast.",
+    notableUsers: ["Boruto Uzumaki", "Naruto Uzumaki"]
+  },
+  {
+    id: "karma_seal",
+    name: "Karma Seal (Cursed Seal of the Ōtsutsuki)",
+    japaneseName: "楔",
+    rank: "S",
+    type: "Fūinjutsu",
+    element: "None",
+    creator: "Ōtsutsuki Clan",
+    description: "A powerful sealing mark that records an Ōtsutsuki's data and chakra signature. As it awakens, the vessel gains immense power, access to specialized abilities like Sukunahikona, and the danger of being completely overwritten by the sealed consciousness.",
+    notableUsers: ["Boruto Uzumaki", "Kawaki", "Jigen"]
+  },
+  {
+    id: "chakra_bypass",
+    name: "Scientific Ninja Tool: Chakra Bypass",
+    japaneseName: "科学忍具",
+    rank: "B",
+    type: "Ninjutsu",
+    element: "None",
+    creator: "Katasuke Tōno",
+    description: "A controversial device developed by Konoha's Scientific Ninja Tools Squad that stores pre-formed chakra and releases techniques without hand seals. It grants extraordinary convenience but has been banned from official missions after being exposed as cheating.",
+    notableUsers: ["Boruto Uzumaki", "Sumire Shigaraki"]
+  },
+  {
+    id: "nine_tails_razor_flash",
+    name: "Nine-Tails Razor Flash",
+    japaneseName: "九尾剃り",
+    rank: "S",
+    type: "Ninjutsu",
+    element: "Wind",
+    creator: "Naruto Uzumaki",
+    description: "A late-war technique where Kurama compresses his chakra into countless wind blades and fires them in a radial storm. The attack blankets an entire battlefield, cutting through defenses and overwhelming multiple enemies at once.",
+    notableUsers: ["Naruto Uzumaki", "Boruto Uzumaki"]
   }
 ];

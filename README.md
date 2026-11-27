@@ -52,4 +52,17 @@ For your reference, these are the premium libraries automatically downloaded whe
 
 ---
 
+## ⚡ What's Inside
+
+- **Global Search** — press `Ctrl/Cmd + K` to search every dossier in the archive.
+- **Deep-link dossiers** — shareable pages such as `/shinobi/naruto` and `/jutsu/rasengan`.
+- **Shinobi Compare** — head-to-head stat matchups at `/compare`.
+- **Ninja Quiz** — difficulty-based knowledge tests at `/quiz`.
+- **Daily Spotlight** — a deterministic Shinobi and Jutsu pick on the home page.
+- **3D Sharingan** — a lazily loaded interactive eye on the hero (with reduced-motion fallback).
+- **Boruto-era records** — next-generation shinobi, techniques, battles and timeline eras.
+- **Accessibility** — keyboard navigation, labelled dialogs, visible focus states and reduced-motion support.
+
+---
+
 *Enjoy exploring the secrets of the Shinobi world! 🍃*

@@ -1,13 +1,14 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronDown, BookOpen } from "lucide-react";
+import { Menu, X, ChevronDown, BookOpen, Search } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
+import GlobalSearch from "./GlobalSearch";
+import { VILLAGE_THEMES } from "../data/themes";
 
 const PRIMARY_NAV_ITEMS = [
   { id: "/", label: "Home" },
   { id: "/shinobi", label: "Shinobi" },
-  { id: "/timeline", label: "History" },
-  { id: "/battles", label: "Epic Battles" }
+  { id: "/timeline", label: "History" }
 ];
 
 const COMPENDIUM_NAV_ITEMS = [
@@ -18,21 +19,17 @@ const COMPENDIUM_NAV_ITEMS = [
   { id: "/dojutsu", label: "Eye Techniques" },
   { id: "/jutsu", label: "Jutsu Library" },
   { id: "/arsenal", label: "Ninja Arsenal" },
+  { id: "/battles", label: "Epic Battles" },
+  { id: "/compare", label: "Compare Shinobi" },
+  { id: "/quiz", label: "Ninja Quiz" },
   { id: "/gallery", label: "Gallery" }
-];
-
-export const VILLAGE_THEMES = [
-  { name: "Leaf", symbol: "🍃", color: "#ff7a18", secondary: "#ffb347" },
-  { name: "Sand", symbol: "⏳", color: "#d97706", secondary: "#f59e0b" },
-  { name: "Mist", symbol: "🌊", color: "#3b82f6", secondary: "#60a5fa" },
-  { name: "Cloud", symbol: "⚡", color: "#a78bfa", secondary: "#c084fc" },
-  { name: "Stone", symbol: "🪨", color: "#8b5a2b", secondary: "#d6d3d1" }
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
   const activePath = location.pathname;
 
@@ -50,7 +47,7 @@ export default function Navbar() {
 
   useEffect(() => {
     applyTheme(activeTheme);
-  }, []);
+  }, [activeTheme]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -60,24 +57,40 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    const handleShortcut = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setSearchOpen((open) => !open);
+      }
+      if (event.key === "Escape") {
+        setSearchOpen(false);
+        setDropdownOpen(false);
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleShortcut);
+    return () => window.removeEventListener("keydown", handleShortcut);
+  }, []);
+
   // Check if any compendium route is currently active
   const isCompendiumActive = COMPENDIUM_NAV_ITEMS.some(item => item.id === activePath);
 
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 w-full z-40 transition-all duration-300 ${
+        className={`fixed top-0 left-0 w-full z-40 transition-all duration-300 before:absolute before:inset-x-0 before:top-0 before:h-[1px] before:bg-gradient-to-r before:from-transparent before:via-accent-orange/60 before:to-transparent ${
           scrolled || activePath !== "/"
             ? "bg-[#070707]/90 backdrop-blur-md py-4 border-b border-white/5 shadow-lg"
             : "bg-transparent py-6"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center gap-8 md:gap-12">
           {/* Logo */}
           <Link
             to="/"
             onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-3 group"
+            className="flex shrink-0 items-center gap-3 group"
           >
             <span className="font-cinzel text-accent-orange font-black text-2xl tracking-wider transition-all duration-300 group-hover:text-accent-gold drop-shadow-[0_0_10px_rgba(255,122,24,0.3)]">
               NINJA
@@ -94,6 +107,7 @@ export default function Navbar() {
                 <li key={item.id}>
                   <Link
                     to={item.id}
+                    aria-current={activePath === item.id ? "page" : undefined}
                     className={`font-cinzel text-sm tracking-widest uppercase transition-colors relative py-2 ${
                       activePath === item.id
                         ? "text-accent-orange font-semibold"
@@ -119,6 +133,10 @@ export default function Navbar() {
                 className="relative"
               >
                 <button
+                  type="button"
+                  aria-haspopup="true"
+                  aria-expanded={dropdownOpen}
+                  onClick={() => setDropdownOpen((open) => !open)}
                   className={`font-cinzel text-sm tracking-widest uppercase transition-colors py-2 flex items-center gap-1.5 cursor-pointer ${
                     isCompendiumActive || dropdownOpen
                       ? "text-accent-orange font-semibold"
@@ -173,6 +191,20 @@ export default function Navbar() {
               </li>
             </ul>
 
+            {/* Global archive search */}
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              aria-label="Open global search (Ctrl+K)"
+              title="Search archive (Ctrl+K)"
+              className="flex items-center gap-2 rounded-full border border-white/10 bg-white/3 px-3 py-2 text-white/60 hover:border-accent-orange/40 hover:text-accent-orange transition-colors cursor-pointer"
+            >
+              <Search size={17} aria-hidden="true" />
+              <kbd className="hidden xl:inline text-[9px] font-cinzel tracking-wider border border-white/10 rounded px-1.5 py-0.5 text-white/35">
+                CTRL K
+              </kbd>
+            </button>
+
             {/* Village Allegiance Selector */}
             <div className="h-5 w-[1px] bg-white/10" />
             <div className="flex items-center gap-1 bg-white/2 border border-white/5 px-1.5 py-1 rounded-full">
@@ -185,6 +217,8 @@ export default function Navbar() {
                     whileTap={{ scale: 0.9 }}
                     onClick={() => applyTheme(t.name)}
                     title={`Align with Hidden ${t.name}`}
+                    aria-label={`Align with Hidden ${t.name}`}
+                    aria-pressed={isActive}
                     className={`w-6 h-6 rounded-full flex items-center justify-center text-xs cursor-pointer transition-colors ${
                       isActive ? "bg-white/10 border border-white/20" : "opacity-40 hover:opacity-100"
                     }`}
@@ -196,14 +230,28 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden text-white hover:text-accent-orange transition-colors"
-            aria-label="Toggle mobile menu"
-          >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          <div className="flex items-center gap-5">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="md:hidden text-white/70 hover:text-accent-orange transition-colors"
+              aria-label="Open global search"
+            >
+              <Search size={21} aria-hidden="true" />
+            </button>
+
+            {/* Mobile Menu Button */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
+              className="md:hidden text-white hover:text-accent-orange transition-colors"
+              aria-label="Toggle mobile menu"
+            >
+              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
       </nav>
 
@@ -211,6 +259,7 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
+            id="mobile-navigation"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
@@ -230,6 +279,7 @@ export default function Navbar() {
                   <Link
                     to={item.id}
                     onClick={() => setMobileMenuOpen(false)}
+                    aria-current={activePath === item.id ? "page" : undefined}
                     className={`font-cinzel text-lg tracking-widest uppercase block ${
                       activePath === item.id
                         ? "text-accent-orange font-bold drop-shadow-[0_0_8px_rgba(255,122,24,0.3)]"
@@ -259,6 +309,7 @@ export default function Navbar() {
                   <Link
                     to={item.id}
                     onClick={() => setMobileMenuOpen(false)}
+                    aria-current={activePath === item.id ? "page" : undefined}
                     className={`font-cinzel text-sm tracking-wider uppercase block ${
                       activePath === item.id
                         ? "text-accent-orange font-bold drop-shadow-[0_0_8px_rgba(255,122,24,0.3)]"
@@ -285,6 +336,8 @@ export default function Navbar() {
                           applyTheme(t.name);
                           setMobileMenuOpen(false);
                         }}
+                        aria-label={`Align with Hidden ${t.name}`}
+                        aria-pressed={isActive}
                         className={`w-7 h-7 rounded-full flex items-center justify-center text-sm cursor-pointer transition-colors ${
                           isActive ? "bg-white/10 border border-white/20" : "opacity-40"
                         }`}
@@ -299,6 +352,8 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <GlobalSearch isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );
 }

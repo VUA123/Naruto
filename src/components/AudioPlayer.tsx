@@ -101,7 +101,9 @@ export default function AudioPlayer() {
     if (droneOscRef.current) {
       try {
         droneOscRef.current.stop();
-      } catch (e) {}
+      } catch {
+        // Already stopped.
+      }
       droneOscRef.current = null;
     }
     if (droneIntervalRef.current) {

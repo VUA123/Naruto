@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SUMMONINGS, NINJA_TOOLS, SEALS } from "../data/arsenal";
 import { Search, ShieldAlert, User, Award, Compass, Key } from "lucide-react";
+import PageHeader from "../components/PageHeader";
 
 export default function Arsenal() {
   const [activeTab, setActiveTab] = useState<"summons" | "tools" | "seals">("summons");
@@ -77,15 +78,12 @@ export default function Arsenal() {
   return (
     <section id="arsenal" className="py-24 px-6 md:px-12 bg-[#070707] relative overflow-hidden min-h-screen">
       <div className="max-w-7xl mx-auto">
-        {/* Header Block */}
-        <div className="text-left mb-16">
-          <h2 className="text-4xl md:text-5xl font-black font-cinzel tracking-wider text-white mb-4 drop-shadow-[0_0_8px_rgba(255,122,24,0.5)]">
-            NINJA <span className="text-accent-orange">ARSENAL</span>
-          </h2>
-          <p className="text-xs text-white/50 font-poppins tracking-[0.2em] uppercase">
-            SACRED SUMMONS, ANCIENT ARTIFACTS, AND FORBIDDEN SEALING TECHNIQUES
-          </p>
-        </div>
+        <PageHeader
+          eyebrow="Ninja Arsenal"
+          title={<>NINJA <span className="text-accent-orange">ARSENAL</span></>}
+          subtitle="SACRED SUMMONS, ANCIENT ARTIFACTS, AND FORBIDDEN SEALING TECHNIQUES"
+          align="left"
+        />
 
         {/* Tab Selector */}
         <div className="flex border-b border-white/5 mb-12 overflow-x-auto scrollbar-none gap-2">

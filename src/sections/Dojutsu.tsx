@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Eye, RefreshCw, Zap } from "lucide-react";
+import PageHeader from "../components/PageHeader";
 
 interface DojutsuStage {
   id: string;
@@ -121,19 +122,12 @@ export default function Dojutsu() {
     <section id="dojutsu" className="py-24 px-6 md:px-12 bg-[#070707] relative overflow-hidden min-h-screen">
       <div className="max-w-6xl mx-auto relative z-10">
         
-        {/* Title */}
-        <div className="text-center mb-16">
-          <span className="text-[10px] font-cinzel text-accent-orange tracking-[0.3em] uppercase block mb-3">
-            Kekkei Genkai Dossier
-          </span>
-          <h2 className="text-4xl md:text-5xl font-black font-cinzel tracking-wider text-white mb-4">
-            VISUAL PROWESS: DŌJUTSU
-          </h2>
-          <div className="w-24 h-[1px] bg-gradient-to-r from-transparent via-accent-orange to-transparent mx-auto mb-6" />
-          <p className="text-sm text-white/50 max-w-xl mx-auto font-poppins leading-relaxed">
-            The Ninja world is filled with hereditary visual mutations called Dōjutsu. These eyes grant absolute combat, kinetic, and spiritual advantages.
-          </p>
-        </div>
+        <PageHeader
+          eyebrow="Kekkei Genkai Dossier"
+          title={<>VISUAL PROWESS: DŌJUTSU</>}
+          subtitle="The Ninja world is filled with hereditary visual mutations called Dōjutsu. These eyes grant absolute combat, kinetic, and spiritual advantages."
+          align="center"
+        />
 
         {/* Section 1: The Sharingan Evolution Simulator */}
         <div className="mb-24">

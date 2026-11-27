@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { JUTSU_DATA } from "../data/jutsu";
 import { Search, ChevronDown, User, ShieldAlert } from "lucide-react";
+import PageHeader from "../components/PageHeader";
 
 export default function JutsuLibrary() {
   const [search, setSearch] = useState("");
@@ -61,15 +62,12 @@ export default function JutsuLibrary() {
   return (
     <section id="jutsu-library" className="py-24 px-6 md:px-12 bg-[#070707] relative overflow-hidden min-h-screen">
       <div className="max-w-7xl mx-auto">
-        {/* Title */}
-        <div className="text-left mb-16">
-          <h2 className="text-4xl md:text-5xl font-black font-cinzel tracking-wider text-white mb-4 drop-shadow-[0_0_8px_rgba(255,122,24,0.5)]">
-            FAMOUS <span className="text-accent-orange">JUTSU LIBRARY</span>
-          </h2>
-          <p className="text-xs text-white/50 font-poppins tracking-[0.2em] uppercase">
-            A RECORD OF LEGENDARY TECHNIQUES AND EXTRAORDINARY ABILITIES
-          </p>
-        </div>
+        <PageHeader
+          eyebrow="Technique Registry"
+          title={<>FAMOUS <span className="text-accent-orange">JUTSU LIBRARY</span></>}
+          subtitle="A RECORD OF LEGENDARY TECHNIQUES AND EXTRAORDINARY ABILITIES"
+          align="left"
+        />
 
         {/* Filters */}
         <div className="flex flex-col lg:flex-row gap-4 mb-12 items-center bg-[#111111]/50 p-2 rounded-2xl border border-white/5">

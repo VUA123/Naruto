@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { VILLAGE_DATA } from "../data/villages";
 import { Star, Shield, Landmark, Users, Map } from "lucide-react";
+import PageHeader from "../components/PageHeader";
 
 interface MapRegion {
   id: string;
@@ -81,19 +82,13 @@ export default function Villages() {
       <div className="absolute top-0 right-1/4 w-[1px] h-full bg-white/2 pointer-events-none hidden lg:block" />
 
       <div className="max-w-7xl mx-auto relative z-10">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <span className="text-[10px] font-cinzel text-accent-red tracking-[0.3em] uppercase block mb-3">
-            Great Nations
-          </span>
-          <h2 className="text-4xl md:text-5xl font-black font-cinzel tracking-wider text-white mb-4">
-            SHINOBI WORLD MAP
-          </h2>
-          <div className="w-24 h-[1px] bg-gradient-to-r from-transparent via-accent-red to-transparent mx-auto mb-6" />
-          <p className="text-sm text-white/50 max-w-xl mx-auto font-poppins leading-relaxed">
-            The Ninja World is dominated by the Five Great Shinobi Nations. Hover over the regions on the tactical map below to illuminate countries, and click on them to access classified village dossiers.
-          </p>
-        </div>
+        <PageHeader
+          eyebrow="Hidden Nations"
+          title="SHINOBI WORLD MAP"
+          subtitle="The Ninja World is dominated by the Five Great Shinobi Nations. Hover over the regions on the tactical map below to illuminate countries, and click on them to access classified village dossiers."
+          align="center"
+          icon={<Map size={18} />}
+        />
 
         {/* Interactive Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">

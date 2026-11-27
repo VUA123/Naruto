@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Clock, ShieldAlert, Flag, Zap, Award, Users, Swords, Flame, Skull, Eye } from "lucide-react";
+import PageHeader from "../components/PageHeader";
 
 interface TimelineNode {
   era: string;
@@ -119,6 +120,24 @@ const TIMELINE_DATA: TimelineNode[] = [
     keyDetails: ["The battle destroys the statues of Hashirama and Madara, symbolizing the end of the feud", "Both Naruto and Sasuke lose an arm in the final clash", "Sasuke finally concedes to Naruto's vision of cooperation, ending the cycle of hatred forever"],
     icon: Clock,
     color: "#3b82f6"
+  },
+  {
+    era: "Era 13",
+    title: "The Dawn of a New Generation",
+    date: "Boruto Era: Peace and Its Discontents",
+    description: "With Naruto serving as Seventh Hokage, the shinobi world enters an unprecedented age of peace. His son Boruto, alongside Sarada Uchiha and Mitsuki, forms a new Team 7 — but the shadow of the past looms large as old rivalries and new technologies reshape what it means to be a ninja.",
+    keyDetails: ["Boruto struggles to live up to his father's legendary name", "Sarada awakens the Sharingan and vows to become Hokage", "Scientific ninja tools spark debate about the future of shinobi traditions"],
+    icon: Users,
+    color: "#3b82f6"
+  },
+  {
+    era: "Era 14",
+    title: "The Karma and the Ōtsutsuki Threat",
+    date: "Boruto Era: Beyond the Village",
+    description: "The mysterious organization Kara emerges, wielding sealed Karma marks that house the chakra of the Ōtsutsuki. Momoshiki, Kinshiki and Isshiki push the shinobi world to its limits, forcing Naruto and Sasuke to fight side by side once more while Boruto and Kawaki inherit a burden far greater than their years.",
+    keyDetails: ["Boruto receives Momoshiki's Karma after the God Tree incident", "Kawaki is revealed as the true vessel meant for Isshiki", "Naruto's Baryon Mode victory costs Kurama his life, ushering in an uncertain new era"],
+    icon: Eye,
+    color: "#a78bfa"
   }
 ];
 
@@ -129,19 +148,12 @@ export default function Timeline() {
       <div className="absolute left-1/2 top-48 bottom-12 w-[1px] bg-gradient-to-b from-accent-orange/10 via-white/5 to-transparent -translate-x-1/2 hidden md:block" />
 
       <div className="max-w-5xl mx-auto relative z-10">
-        {/* Title Block */}
-        <div className="text-center mb-20">
-          <span className="text-[10px] font-cinzel text-accent-orange tracking-[0.3em] uppercase block mb-3">
-            Chronological Archive
-          </span>
-          <h2 className="text-4xl md:text-5xl font-black font-cinzel tracking-wider text-white mb-4">
-            LORE & HISTORY TIMELINE
-          </h2>
-          <div className="w-24 h-[1px] bg-gradient-to-r from-transparent via-accent-orange to-transparent mx-auto mb-6" />
-          <p className="text-sm text-white/50 max-w-xl mx-auto font-poppins leading-relaxed">
-            Scroll through the eras to understand the historic conflicts, sacrifices, and bonds that shaped the Ninja world from its chaotic origin to the era of peace.
-          </p>
-        </div>
+        <PageHeader
+          eyebrow="Shinobi History"
+          title={<>LORE & HISTORY TIMELINE</>}
+          subtitle="Scroll through the eras to understand the historic conflicts, sacrifices, and bonds that shaped the Ninja world from its chaotic origin to the era of peace."
+          align="center"
+        />
 
         {/* Timeline List */}
         <div className="space-y-16 md:space-y-24">

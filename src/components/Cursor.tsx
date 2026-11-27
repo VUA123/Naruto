@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "../hooks/useReducedMotion";
 
 export default function Cursor() {
   const outerRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -56,7 +58,7 @@ export default function Cursor() {
     };
   }, []);
 
-  if (isHidden) return null;
+  if (isHidden || reducedMotion) return null;
 
   return (
     <>

@@ -103,5 +103,15 @@ export const CLAN_DATA: Clan[] = [
     notableMembers: ["Kiba Inuzuka", "Tsume Inuzuka", "Hana Inuzuka", "Akamaru"],
     color: "#ff7a18",
     stats: { influence: 78, jutsuMastery: 80, stamina: 90 }
+  },
+  {
+    id: "otsutsuki",
+    name: "Ōtsutsuki Clan",
+    emblem: "☾ Crescent Horn Crest",
+    description: "An extraterrestrial clan of chakra devourers who travel between worlds, planting God Trees to harvest planetary life energy. Kaguya, Momoshiki, Kinshiki and Isshiki are among its most dangerous members.",
+    specialAbility: "Byakugan, God Tree Absorption, Karma Seals, Dimensional Travel",
+    notableMembers: ["Kaguya Ōtsutsuki", "Momoshiki Ōtsutsuki", "Kinshiki Ōtsutsuki", "Isshiki Ōtsutsuki"],
+    color: "#a78bfa",
+    stats: { influence: 100, jutsuMastery: 100, stamina: 98 }
   }
 ];

@@ -613,5 +613,87 @@ export const SHINOBI_ROSTER: Shinobi[] = [
     specialty: "Earth Style: Golem Creation, Fist Rock Technique",
     color: "#ffb347",
     stats: { ninjutsu: 80, taijutsu: 84, genjutsu: 40, intelligence: 70, stamina: 94 }
+  },
+  // Boruto Era — The Next Generation
+  {
+    id: "boruto",
+    name: "Boruto Uzumaki",
+    clan: "Uzumaki",
+    village: "Hidden Leaf (Konohagakure)",
+    rank: "Genin / Scientific Ninja Tools User",
+    description: "The son of Naruto and Hinata, determined to forge his own path beyond his father's legendary shadow. Wields the Karma seal and a scientific ninja tool that lets him perform techniques without hand signs.",
+    specialty: "Vanishing Rasengan, Rasenrengan, Karma Seal, Scientific Ninja Tool",
+    color: "#3b82f6",
+    stats: { ninjutsu: 82, taijutsu: 78, genjutsu: 42, intelligence: 84, stamina: 75 },
+    natures: ["Wind", "Lightning"]
+  },
+  {
+    id: "sarada",
+    name: "Sarada Uchiha",
+    clan: "Uchiha",
+    village: "Hidden Leaf (Konohagakure)",
+    rank: "Genin / Future Hokage",
+    description: "The daughter of Sasuke and Sakura, who dreams of becoming Hokage. A gifted medic and precision fighter who awakened the Sharingan after learning the truth about her family.",
+    specialty: "Sharingan, Chidori, Medical Ninjutsu, Chakra Enhanced Strength",
+    color: "#d62828",
+    stats: { ninjutsu: 85, taijutsu: 80, genjutsu: 78, intelligence: 92, stamina: 72 },
+    natures: ["Fire", "Lightning"]
+  },
+  {
+    id: "mitsuki",
+    name: "Mitsuki",
+    clan: "Orochimaru (creator)",
+    village: "Hidden Leaf (Konohagakure)",
+    rank: "Genin / Artificial Shinobi",
+    description: "A synthetic human created by Orochimaru, raised as Boruto's teammate. His snake-like body can stretch, liquefy, and regenerate, and he can enter Sage Mode.",
+    specialty: "Ryūsa, Sage Mode, Snake Summoning, Body Liquefaction",
+    color: "#4ade80",
+    stats: { ninjutsu: 88, taijutsu: 82, genjutsu: 55, intelligence: 86, stamina: 90 },
+    natures: ["Wind", "Earth"]
+  },
+  {
+    id: "kawaki",
+    name: "Kawaki",
+    clan: "Unknown",
+    village: "Hidden Leaf (Konohagakure) / Kara",
+    rank: "Missing-Nin / Karma Vessel",
+    description: "A former Kara vessel with a monstrous Karma seal that grants immense chakra and the ability to phase through matter. Once an enemy to Boruto, he now struggles to protect the village he once despised.",
+    specialty: "Karma Seal, Phase Shift, Sixty-Four Palms, Rocket Punch",
+    color: "#6d28d9",
+    stats: { ninjutsu: 86, taijutsu: 95, genjutsu: 40, intelligence: 74, stamina: 92 }
+  },
+  {
+    id: "sumire",
+    name: "Sumire Shigaraki",
+    clan: "Shigaraki",
+    village: "Hidden Leaf (Konohagakure)",
+    rank: "Chunin / Nue Summoner",
+    description: "A former member of the Scientific Ninja Tools Squad who bonds with the legendary chimera Nue. Calm and analytical, she becomes one of the most dependable supporters of the new generation.",
+    specialty: "Nue Summoning, Wind Style, Scientific Ninja Tools",
+    color: "#ffb347",
+    stats: { ninjutsu: 78, taijutsu: 70, genjutsu: 62, intelligence: 88, stamina: 76 },
+    natures: ["Wind"]
+  },
+  {
+    id: "himawari",
+    name: "Himawari Uzumaki",
+    clan: "Uzumaki",
+    village: "Hidden Leaf (Konohagakure)",
+    rank: "Academy Student / Byakugan User",
+    description: "Naruto and Hinata's younger daughter, whose gentle personality hides a startling talent: she inherited the Hyūga Byakugan and once knocked Kurama out with a single punch.",
+    specialty: "Byakugan, Gentle Fist, Raw Chakra Control",
+    color: "#ffb347",
+    stats: { ninjutsu: 70, taijutsu: 80, genjutsu: 45, intelligence: 68, stamina: 88 }
+  },
+  {
+    id: "ishhiki",
+    name: "Isshiki Ōtsutsuki",
+    clan: "Ōtsutsuki",
+    village: "Ōtsutsuki Clan / Kara",
+    rank: "Ōtsutsuki Deity",
+    description: "A millennia-old Ōtsutsuki who possessed Jigen's body and nearly conquered the shinobi world. His Sukunahikona shrinks objects and himself at will, while his Isshiki-body kills any vessel in days.",
+    specialty: "Sukunahikona, Byakugan, Thread Absorption, Tail-Beast Rods",
+    color: "#a78bfa",
+    stats: { ninjutsu: 99, taijutsu: 98, genjutsu: 90, intelligence: 96, stamina: 98 }
   }
 ];

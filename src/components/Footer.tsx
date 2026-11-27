@@ -27,12 +27,22 @@ const FOOTER_COLUMNS = [
       { to: "/arsenal", label: "Ninja Arsenal" },
       { to: "/gallery", label: "Gallery" }
     ]
+  },
+  {
+    title: "Tools",
+    links: [
+      { to: "/compare", label: "Compare Shinobi" },
+      { to: "/quiz", label: "Ninja Quiz" },
+      { to: "/glossary", label: "Glossary" },
+      { to: "/#daily-spotlight", label: "Daily Spotlight" }
+    ]
   }
 ];
 
 export default function Footer() {
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   };
 
   return (
@@ -80,7 +90,7 @@ export default function Footer() {
           {/* Sitemap */}
           <nav
             aria-label="Footer"
-            className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8"
+            className="md:col-span-7 grid grid-cols-2 lg:grid-cols-4 gap-8"
           >
             {FOOTER_COLUMNS.map((column) => (
               <div key={column.title}>
@@ -92,7 +102,7 @@ export default function Footer() {
                     <li key={link.to}>
                       <Link
                         to={link.to}
-                        className="text-xs font-poppins text-white/45 hover:text-accent-orange transition-colors"
+                        className="text-xs font-poppins text-white/55 hover:text-accent-orange transition-colors"
                       >
                         {link.label}
                       </Link>
