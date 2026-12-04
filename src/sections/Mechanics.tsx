@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Flame, Droplet, Zap, Wind, Mountain, Eye, Sparkles, Shield, Compass } from "lucide-react";
 import PageHeader from "../components/PageHeader";
@@ -117,7 +117,7 @@ export default function Mechanics() {
                   <h4 className="text-xs font-cinzel text-white font-bold tracking-wider mb-1 uppercase">
                     Physical Energy (Body)
                   </h4>
-                  <p className="text-xs text-white/50 font-poppins">
+                  <p className="text-xs text-white/65 font-poppins">
                     Collected from each of the trillions of cells that make up the human body, built through physical exercise and stamina.
                   </p>
                 </div>
@@ -131,7 +131,7 @@ export default function Mechanics() {
                   <h4 className="text-xs font-cinzel text-white font-bold tracking-wider mb-1 uppercase">
                     Spiritual Energy (Mind)
                   </h4>
-                  <p className="text-xs text-white/50 font-poppins">
+                  <p className="text-xs text-white/65 font-poppins">
                     Derived from the soul, mind, and mental training, strengthened through experience, study, and meditation.
                   </p>
                 </div>
@@ -151,14 +151,14 @@ export default function Mechanics() {
                   <span className="font-cinzel text-xs text-white tracking-widest block font-bold mb-1">BODY</span>
                   <span className="text-[10px] font-poppins text-white/50 block">Physical</span>
                 </div>
-                <span className="text-xl font-bold font-cinzel text-white/40">+</span>
+                <span className="text-xl font-bold font-cinzel text-white/55">+</span>
                 <div className="text-center p-4 bg-accent-gold/10 border border-accent-gold/20 rounded-xl w-28">
                   <span className="font-cinzel text-xs text-white tracking-widest block font-bold mb-1">MIND</span>
                   <span className="text-[10px] font-poppins text-white/50 block">Spiritual</span>
                 </div>
               </div>
 
-              <span className="my-4 block text-2xl font-bold font-cinzel text-white/30" aria-hidden="true">→</span>
+              <span className="my-4 block text-2xl font-bold font-cinzel text-white/50" aria-hidden="true">→</span>
 
               <motion.div
                 animate={{
@@ -199,7 +199,7 @@ export default function Mechanics() {
               <h4 className="font-cinzel text-lg font-bold text-white tracking-wider mb-3">
                 NINJUTSU
               </h4>
-              <p className="text-xs text-white/50 font-poppins leading-relaxed mb-4">
+              <p className="text-xs text-white/65 font-poppins leading-relaxed mb-4">
                 The magical art of using chakra to alter physics or create substances (like fire or water). It includes elemental transformations, reanimation, shadow clones, and teleportation.
               </p>
               <span className="text-[10px] font-cinzel text-accent-gold tracking-widest font-semibold">
@@ -215,7 +215,7 @@ export default function Mechanics() {
               <h4 className="font-cinzel text-lg font-bold text-white tracking-wider mb-3">
                 TAIJUTSU
               </h4>
-              <p className="text-xs text-white/50 font-poppins leading-relaxed mb-4">
+              <p className="text-xs text-white/65 font-poppins leading-relaxed mb-4">
                 Physical martial arts. While it doesn't usually create magic, elite taijutsu users can mold chakra to achieve superhuman strength, open the Eight Inner Gates, and strike with blinding speed.
               </p>
               <span className="text-[10px] font-cinzel text-accent-gold tracking-widest font-semibold">
@@ -231,7 +231,7 @@ export default function Mechanics() {
               <h4 className="font-cinzel text-lg font-bold text-white tracking-wider mb-3">
                 GENJUTSU
               </h4>
-              <p className="text-xs text-white/50 font-poppins leading-relaxed mb-4">
+              <p className="text-xs text-white/65 font-poppins leading-relaxed mb-4">
                 The art of illusion. It intercepts the opponent's nervous system to manipulate their senses. Used to interrogate, paralyze, or mentally torture enemies by trapping them inside illusions.
               </p>
               <span className="text-[10px] font-cinzel text-accent-gold tracking-widest font-semibold">
@@ -250,7 +250,7 @@ export default function Mechanics() {
             <h3 className="text-3xl font-bold font-cinzel text-white tracking-wider">
               FIVE CHAKRA NATURES
             </h3>
-            <p className="text-xs text-white/40 font-poppins max-w-xl mx-auto mt-2 leading-relaxed">
+            <p className="text-xs text-white/55 font-poppins max-w-xl mx-auto mt-2 leading-relaxed">
               Shinobi can transform the nature of their chakra into elements. The five basic elements operate in a rock-paper-scissors-like cycle of strengths and weaknesses.
             </p>
           </div>
@@ -283,7 +283,7 @@ export default function Mechanics() {
                         <span className="font-cinzel text-sm font-bold text-white tracking-wider block">
                           {elem.name}
                         </span>
-                        <span className="text-[9px] font-cinzel text-white/30 tracking-widest block">
+                        <span className="text-[9px] font-cinzel text-white/50 tracking-widest block">
                           {elem.japanese.toUpperCase()}
                         </span>
                       </div>
@@ -369,7 +369,7 @@ export default function Mechanics() {
 
                   {/* Notable Members */}
                   <div className="border-t border-white/5 pt-6">
-                    <span className="text-[10px] font-cinzel text-white/40 tracking-widest block mb-3 uppercase">
+                    <span className="text-[10px] font-cinzel text-white/55 tracking-widest block mb-3 uppercase">
                       Notable Masters
                     </span>
                     <div className="flex flex-wrap gap-2">

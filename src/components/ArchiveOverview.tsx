@@ -116,7 +116,7 @@ export default function ArchiveOverview() {
             >
               <Link
                 to={card.path}
-                className="group relative flex h-full w-full flex-col justify-end overflow-hidden rounded-2xl border border-white/8 bg-white/[0.02] p-5 transition-colors hover:border-accent-orange/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-orange"
+                className="group relative flex h-full w-full flex-col justify-end overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] p-5 transition-colors hover:border-accent-orange/40 hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-orange"
                 style={{ color: card.color }}
               >
                 {card.image && (
@@ -126,30 +126,30 @@ export default function ArchiveOverview() {
                     aria-hidden="true"
                     loading="lazy"
                     decoding="async"
-                    className="absolute inset-0 h-full w-full object-cover object-top opacity-35 grayscale-[35%] transition duration-700 group-hover:scale-105 group-hover:opacity-55 group-hover:grayscale-0"
+                    className="absolute inset-0 h-full w-full object-cover object-top opacity-30 grayscale-[45%] transition duration-700 group-hover:scale-105 group-hover:opacity-45 group-hover:grayscale-0"
                   />
                 )}
                 <div
-                  className="pointer-events-none absolute inset-0 opacity-60"
+                  className="pointer-events-none absolute inset-0 opacity-40"
                   style={{
-                    background: `linear-gradient(135deg, ${card.color}22 0%, transparent 55%)`,
+                    background: `linear-gradient(135deg, ${card.color}20 0%, transparent 58%)`,
                   }}
                 />
                 <Sigil
                   name={card.sigil}
                   size={44}
-                  className="absolute right-5 top-5 opacity-35 transition-transform duration-500 group-hover:-rotate-6 group-hover:opacity-70"
+                  className="absolute right-5 top-5 opacity-30 transition-transform duration-500 group-hover:-rotate-6 group-hover:opacity-60"
                 />
-                <span className="relative z-10 text-[10px] font-cinzel font-bold uppercase tracking-[0.2em] text-white/45">
+                <span className="relative z-10 text-[10px] font-cinzel font-bold uppercase tracking-[0.2em] text-white/55">
                   {card.count} entries
                 </span>
                 <h3 className="relative z-10 mt-1 font-cinzel text-lg font-bold tracking-wide text-white">
                   {card.title}
                 </h3>
-                <p className="relative z-10 text-[11px] leading-relaxed text-white/50">{card.note}</p>
+                <p className="relative z-10 text-[11px] leading-relaxed text-white/60">{card.note}</p>
                 <ArrowUpRight
                   size={16}
-                  className="absolute bottom-5 right-5 z-10 text-white/30 transition-all group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent-orange"
+                  className="absolute bottom-5 right-5 z-10 text-white/60 transition-all group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent-orange"
                   aria-hidden="true"
                 />
               </Link>
@@ -164,7 +164,7 @@ export default function ArchiveOverview() {
                 value={stat.value}
                 className="block font-cinzel text-2xl font-black text-accent-orange md:text-3xl"
               />
-              <span className="mt-1 block text-[10px] font-cinzel uppercase tracking-[0.18em] text-white/40">
+              <span className="mt-1 block text-[10px] font-cinzel uppercase tracking-[0.18em] text-white/55">
                 {stat.label}
               </span>
             </div>

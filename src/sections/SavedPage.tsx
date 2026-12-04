@@ -25,9 +25,9 @@ export default function SavedPage() {
           <div className="flex items-end justify-between gap-4">
             <div>
               <p className="font-cinzel text-2xl font-bold text-white">
-                {visited.length} <span className="text-base text-white/40">/ {DETAIL_ENTRIES.length}</span>
+                {visited.length} <span className="text-base text-white/55">/ {DETAIL_ENTRIES.length}</span>
               </p>
-              <p className="mt-1 text-xs tracking-wide text-white/45">Archive records explored</p>
+              <p className="mt-1 text-xs tracking-wide text-white/60">Archive records explored</p>
             </div>
             <span className="font-cinzel text-sm font-bold text-accent-orange">{progress}%</span>
           </div>
@@ -43,13 +43,10 @@ export default function SavedPage() {
           <div className="rounded-2xl border border-dashed border-white/12 px-6 py-20 text-center">
             <Heart size={36} className="mx-auto text-white/20" aria-hidden="true" />
             <p className="mt-5 font-cinzel text-lg font-bold text-white">No records saved yet</p>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-white/45">
+            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-white/60">
               Open any dossier and tap Save to build your personal archive shelf.
             </p>
-            <Link
-              to="/shinobi"
-              className="mt-7 inline-flex items-center gap-2 rounded-full border border-accent-orange/40 px-6 py-3 font-cinzel text-[11px] font-bold uppercase tracking-widest text-accent-orange transition-colors hover:bg-accent-orange/10"
-            >
+            <Link to="/shinobi" className="btn btn-primary mt-7">
               Browse shinobi <ArrowUpRight size={14} />
             </Link>
           </div>
@@ -83,7 +80,7 @@ export default function SavedPage() {
                     type="button"
                     aria-label={`Remove ${entry.title} from saved records`}
                     onClick={() => toggleBookmark(path)}
-                    className="cursor-pointer rounded-full p-2 text-white/40 transition-colors hover:bg-white/5 hover:text-accent-orange"
+                    className="cursor-pointer rounded-full p-2 text-white/55 transition-colors hover:bg-white/5 hover:text-accent-orange"
                   >
                     <Heart size={16} fill="currentColor" aria-hidden="true" />
                   </button>

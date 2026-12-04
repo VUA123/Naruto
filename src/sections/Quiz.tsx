@@ -681,7 +681,7 @@ export default function Quiz() {
                     <span className="rounded-full border border-accent-gold/30 bg-accent-gold/10 px-3 py-1 text-[10px] font-cinzel uppercase tracking-[0.2em] text-accent-gold">
                       {currentQuestion.category}
                     </span>
-                    <span className="text-xs text-white/45">
+                    <span className="text-xs text-white/60">
                       Question {currentIndex + 1} of {total}
                     </span>
                   </div>
@@ -806,19 +806,19 @@ export default function Quiz() {
               <div className="mx-auto mt-8 grid max-w-md grid-cols-3 gap-3">
                 <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
                   <p className="font-cinzel text-2xl font-bold text-white">{total}</p>
-                  <p className="mt-1 text-[10px] uppercase tracking-widest text-white/45">Questions</p>
+                  <p className="mt-1 text-[10px] uppercase tracking-widest text-white/60">Questions</p>
                 </div>
                 <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/5 p-4">
                   <p className="font-cinzel text-2xl font-bold text-emerald-400">{correctCount}</p>
-                  <p className="mt-1 text-[10px] uppercase tracking-widest text-white/45">Correct</p>
+                  <p className="mt-1 text-[10px] uppercase tracking-widest text-white/60">Correct</p>
                 </div>
                 <div className="rounded-xl border border-red-400/20 bg-red-400/5 p-4">
                   <p className="font-cinzel text-2xl font-bold text-red-400">{incorrectCount}</p>
-                  <p className="mt-1 text-[10px] uppercase tracking-widest text-white/45">Incorrect</p>
+                  <p className="mt-1 text-[10px] uppercase tracking-widest text-white/60">Incorrect</p>
                 </div>
               </div>
 
-              <p className="mt-5 text-xs text-white/40">
+              <p className="mt-5 text-xs text-white/55">
                 Difficulty: <span className="text-accent-gold">{activeDifficulty.label}</span>
               </p>
 

@@ -18,20 +18,37 @@ const PRIMARY_NAV_ITEMS = [
   { id: "/timeline", label: "History" }
 ];
 
-const COMPENDIUM_NAV_ITEMS = [
-  { id: "/clans", label: "Clans" },
-  { id: "/villages", label: "Villages" },
-  { id: "/bijuu", label: "Bijuu Codex" },
-  { id: "/mechanics", label: "Chakra & Jutsu" },
-  { id: "/dojutsu", label: "Eye Techniques" },
-  { id: "/jutsu", label: "Jutsu Library" },
-  { id: "/arsenal", label: "Ninja Arsenal" },
-  { id: "/battles", label: "Epic Battles" },
-  { id: "/compare", label: "Compare Shinobi" },
-  { id: "/quiz", label: "Ninja Quiz" },
-  { id: "/gallery", label: "Gallery" },
-  { id: "/saved", label: "Saved Records" }
+const COMPENDIUM_GROUPS = [
+  {
+    label: "World",
+    items: [
+      { id: "/clans", label: "Clans" },
+      { id: "/villages", label: "Villages" },
+      { id: "/bijuu", label: "Bijuu Codex" },
+    ],
+  },
+  {
+    label: "Techniques",
+    items: [
+      { id: "/mechanics", label: "Chakra & Jutsu" },
+      { id: "/dojutsu", label: "Eye Techniques" },
+      { id: "/jutsu", label: "Jutsu Library" },
+      { id: "/arsenal", label: "Ninja Arsenal" },
+    ],
+  },
+  {
+    label: "Chronicles",
+    items: [
+      { id: "/battles", label: "Epic Battles" },
+      { id: "/compare", label: "Compare Shinobi" },
+      { id: "/quiz", label: "Ninja Quiz" },
+      { id: "/gallery", label: "Gallery" },
+      { id: "/saved", label: "Saved Records" },
+    ],
+  },
 ];
+
+const COMPENDIUM_NAV_ITEMS = COMPENDIUM_GROUPS.flatMap((group) => group.items);
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -183,29 +200,40 @@ export default function Navbar() {
                 {/* Dropdown Menu */}
                 <AnimatePresence>
                   {dropdownOpen && (
-                    <motion.ul
-                      initial={{ opacity: 0, y: 15, scale: 0.95 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                    <motion.div
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 8 }}
                       transition={{ duration: 0.2, ease: "easeOut" }}
-                      className="absolute left-0 mt-2 w-56 bg-[#070707]/95 border border-white/10 rounded-2xl p-3 shadow-2xl backdrop-blur-md flex flex-col gap-1"
+                      className="absolute left-0 mt-2 w-[24rem] rounded-2xl border border-white/10 bg-[#070707]/95 p-4 shadow-2xl backdrop-blur-md xl:w-[32rem]"
                     >
-                      {COMPENDIUM_NAV_ITEMS.map((subItem) => (
-                        <li key={subItem.id}>
-                          <Link
-                            to={subItem.id}
-                            onClick={() => setDropdownOpen(false)}
-                            className={`font-cinzel text-xs tracking-widest uppercase block px-4 py-2.5 rounded-xl transition-all ${
-                              activePath === subItem.id
-                                ? "bg-accent-orange/10 text-accent-orange font-bold border-l-2 border-accent-orange pl-3.5"
-                                : "text-white/65 hover:text-white hover:bg-white/5"
-                            }`}
-                          >
-                            {subItem.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </motion.ul>
+                      <div className="grid gap-x-4 gap-y-4 md:grid-cols-2 xl:grid-cols-3">
+                        {COMPENDIUM_GROUPS.map((group) => (
+                          <div key={group.label}>
+                            <p className="mb-2 border-b border-white/5 pb-1.5 font-cinzel text-[9px] uppercase tracking-[0.22em] text-accent-gold/70">
+                              {group.label}
+                            </p>
+                            <ul className="flex flex-col gap-0.5">
+                              {group.items.map((subItem) => (
+                                <li key={subItem.id}>
+                                  <Link
+                                    to={subItem.id}
+                                    onClick={() => setDropdownOpen(false)}
+                                    className={`block rounded-lg px-2.5 py-2 font-cinzel text-[11px] uppercase tracking-widest transition-colors ${
+                                      activePath === subItem.id
+                                        ? "bg-accent-orange/10 text-accent-orange"
+                                        : "text-white/65 hover:bg-white/5 hover:text-white"
+                                    }`}
+                                  >
+                                    {subItem.label}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    </motion.div>
                   )}
                 </AnimatePresence>
               </li>
@@ -220,7 +248,7 @@ export default function Navbar() {
               className="flex items-center gap-2 rounded-full border border-white/10 bg-white/3 px-3 py-2 text-white/60 hover:border-accent-orange/40 hover:text-accent-orange transition-colors cursor-pointer"
             >
               <Search size={17} aria-hidden="true" />
-              <kbd className="hidden xl:inline text-[9px] font-cinzel tracking-wider border border-white/10 rounded px-1.5 py-0.5 text-white/35">
+              <kbd className="hidden xl:inline text-[9px] font-cinzel tracking-wider border border-white/10 rounded px-1.5 py-0.5 text-white/55">
                 CTRL K
               </kbd>
             </button>
@@ -287,66 +315,74 @@ export default function Navbar() {
             className="fixed inset-0 top-[72px] bg-[#070707] z-30 flex flex-col items-center justify-center p-6 md:hidden overflow-y-auto"
           >
             {/* Scrollable container for mobile menu links */}
-            <ul className="flex flex-col gap-5 text-center py-8">
+            <div className="flex w-full max-w-xs flex-col items-center gap-5 py-8 text-center">
               {/* Primary links */}
-              {PRIMARY_NAV_ITEMS.map((item, index) => (
-                <motion.li
-                  key={item.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.03 }}
-                >
-                  <Link
-                    to={item.id}
-                    onClick={() => setMobileMenuOpen(false)}
-                    aria-current={activePath === item.id ? "page" : undefined}
-                    className={`font-cinzel text-lg tracking-widest uppercase block ${
-                      activePath === item.id
-                        ? "text-accent-orange font-bold accent-text-glow"
-                        : "text-white/70 hover:text-white"
-                    }`}
+              <ul className="flex flex-col gap-5">
+                {PRIMARY_NAV_ITEMS.map((item, index) => (
+                  <motion.li
+                    key={item.id}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.03 }}
                   >
-                    {item.label}
-                  </Link>
-                </motion.li>
-              ))}
+                    <Link
+                      to={item.id}
+                      onClick={() => setMobileMenuOpen(false)}
+                      aria-current={activePath === item.id ? "page" : undefined}
+                      className={`block font-cinzel text-lg uppercase tracking-widest ${
+                        activePath === item.id
+                          ? "font-bold text-accent-orange accent-text-glow"
+                          : "text-white/70 hover:text-white"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </motion.li>
+                ))}
+              </ul>
 
-              <div className="w-12 h-[1px] bg-white/10 mx-auto my-1" />
+              <div className="h-[1px] w-12 bg-white/10" />
 
-              {/* Compendium section header */}
-              <span className="text-[10px] font-cinzel text-accent-gold/40 tracking-[0.25em] uppercase block">
-                Shinobi Archive
-              </span>
+              {/* Grouped compendium links */}
+              <div className="flex w-full flex-col gap-4">
+                {COMPENDIUM_GROUPS.map((group, groupIndex) => (
+                  <section key={group.label}>
+                    <span className="block font-cinzel text-[10px] uppercase tracking-[0.25em] text-accent-gold/60">
+                      {group.label}
+                    </span>
+                    <ul className="mt-2 flex flex-col gap-2.5">
+                      {group.items.map((item, index) => (
+                        <motion.li
+                          key={item.id}
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: (PRIMARY_NAV_ITEMS.length + groupIndex * 4 + index) * 0.02 }}
+                        >
+                          <Link
+                            to={item.id}
+                            onClick={() => setMobileMenuOpen(false)}
+                            aria-current={activePath === item.id ? "page" : undefined}
+                            className={`block font-cinzel text-sm uppercase tracking-wider ${
+                              activePath === item.id
+                                ? "font-bold text-accent-orange accent-text-glow"
+                                : "text-white/65 hover:text-white"
+                            }`}
+                          >
+                            {item.label}
+                          </Link>
+                        </motion.li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </div>
 
-              {/* Compendium sub-links */}
-              {COMPENDIUM_NAV_ITEMS.map((item, index) => (
-                <motion.li
-                  key={item.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: (PRIMARY_NAV_ITEMS.length + index) * 0.03 }}
-                >
-                  <Link
-                    to={item.id}
-                    onClick={() => setMobileMenuOpen(false)}
-                    aria-current={activePath === item.id ? "page" : undefined}
-                    className={`font-cinzel text-sm tracking-wider uppercase block ${
-                      activePath === item.id
-                        ? "text-accent-orange font-bold accent-text-glow"
-                        : "text-white/50 hover:text-white"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                </motion.li>
-              ))}
-
-              <div className="w-12 h-[1px] bg-white/10 mx-auto my-1" />
+              <div className="h-[1px] w-12 bg-white/10" />
               <div className="flex flex-col items-center gap-2">
-                <span className="text-[10px] font-cinzel text-accent-gold/40 tracking-[0.25em] uppercase">
+                <span className="font-cinzel text-[10px] uppercase tracking-[0.25em] text-accent-gold/60">
                   VILLAGE ALLEGIANCE
                 </span>
-                <div className="flex items-center gap-2 bg-white/2 border border-white/5 px-2 py-1 rounded-full">
+                <div className="flex items-center gap-2 rounded-full border border-white/5 bg-white/2 px-2 py-1">
                   {VILLAGE_THEMES.map((t) => {
                     const isActive = activeTheme === t.name;
                     return (
@@ -358,8 +394,8 @@ export default function Navbar() {
                         }}
                         aria-label={`Align with Hidden ${t.name}`}
                         aria-pressed={isActive}
-                        className={`w-7 h-7 rounded-full flex items-center justify-center text-sm cursor-pointer transition-colors ${
-                          isActive ? "bg-white/10 border border-white/20" : "opacity-40"
+                        className={`flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-sm transition-colors ${
+                          isActive ? "border border-white/20 bg-white/10" : "opacity-40"
                         }`}
                       >
                         <Sigil name={t.sigil} size={13} style={{ color: isActive ? t.color : undefined }} />
@@ -368,7 +404,7 @@ export default function Navbar() {
                   })}
                 </div>
               </div>
-            </ul>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

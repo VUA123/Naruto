@@ -60,10 +60,7 @@ export default function DetailPage({ kind }: DetailPageProps) {
         <p className="mb-8 max-w-md font-poppins text-sm text-white/50">
           No {kind ? kind.toLowerCase() : "archive"} dossier matches that identifier. It may have been sealed away.
         </p>
-        <Link
-          to="/"
-          className="glass-panel-glow rounded-full px-6 py-3 font-cinzel text-xs uppercase tracking-widest text-accent-orange transition-colors hover:text-white"
-        >
+        <Link to="/" className="btn btn-primary">
           Return to the archive
         </Link>
       </section>
@@ -85,7 +82,7 @@ export default function DetailPage({ kind }: DetailPageProps) {
       <div className="relative z-10 mx-auto max-w-5xl">
         <nav
           aria-label="Breadcrumb"
-          className="no-print mb-10 flex flex-wrap items-center gap-2 font-cinzel text-[10px] uppercase tracking-widest text-white/35"
+          className="no-print mb-10 flex flex-wrap items-center gap-2 font-cinzel text-[10px] uppercase tracking-widest text-white/55"
         >
           <Link to="/" className="transition-colors hover:text-accent-orange">Archive</Link>
           <span aria-hidden="true">/</span>
@@ -139,12 +136,27 @@ export default function DetailPage({ kind }: DetailPageProps) {
             <div className="flex-1">
               <p className="font-poppins text-sm leading-relaxed text-white/70 md:text-base">{entry.description}</p>
 
+              <dl className="mt-6 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                <div className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5">
+                  <dt className="meta-label">Classification</dt>
+                  <dd className="meta-value">{entry.kind}</dd>
+                </div>
+                <div className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5">
+                  <dt className="meta-label">Sections</dt>
+                  <dd className="meta-value tabular-nums">{entry.sections.length}</dd>
+                </div>
+                <div className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5">
+                  <dt className="meta-label">Related</dt>
+                  <dd className="meta-value tabular-nums">{related.length}</dd>
+                </div>
+              </dl>
+
               {entry.badges.length > 0 && (
-                <ul className="mt-6 flex flex-wrap gap-2" aria-label="Record attributes">
+                <ul className="mt-5 flex flex-wrap gap-2" aria-label="Record attributes">
                   {entry.badges.map((badge, index) => (
                     <li
                       key={`${badge}-${index}`}
-                      className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 font-poppins text-[10px] text-white/70"
+                      className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 font-poppins text-[10px] text-white/75"
                     >
                       <Sparkles size={9} className="mr-1.5 inline text-accent-gold" aria-hidden="true" />
                       {badge}
@@ -153,30 +165,21 @@ export default function DetailPage({ kind }: DetailPageProps) {
                 </ul>
               )}
 
-              <p className="mt-6 border-l border-accent-orange/40 pl-3 font-poppins text-[10px] leading-relaxed text-white/35">
+              <p className="mt-6 border-l border-accent-orange/40 pl-3 font-poppins text-[10px] leading-relaxed text-white/55">
                 Last updated 27 Nov 2026 · Compiled from Naruto manga and anime canon. Fan-made reference.
               </p>
 
-              <div className="no-print mt-8 flex flex-wrap gap-3">
-                <Link
-                  to={entry.backPath}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/10 px-5 py-2.5 font-cinzel text-[10px] uppercase tracking-widest text-white/70 transition-colors hover:bg-white/5 hover:text-white"
-                >
+              <div className="no-print mt-8 flex flex-wrap items-center gap-2.5">
+                <Link to={entry.backPath} className="btn btn-secondary">
                   <ArrowLeft size={13} aria-hidden="true" /> Back to {entry.kind}
                 </Link>
                 {entry.kind === "Shinobi" && (
-                  <Link
-                    to={`/compare?a=${entry.slug}`}
-                    className="inline-flex items-center gap-2 rounded-full border border-accent-orange/40 bg-accent-orange/15 px-5 py-2.5 font-cinzel text-[10px] uppercase tracking-widest text-accent-orange transition-colors hover:text-white"
-                  >
+                  <Link to={`/compare?a=${entry.slug}`} className="btn btn-primary">
                     <GitCompareArrows size={13} aria-hidden="true" /> Compare stats
                   </Link>
                 )}
                 {entry.kind === "Battle" && (
-                  <Link
-                    to="/battles"
-                    className="inline-flex items-center gap-2 rounded-full border border-accent-orange/40 bg-accent-orange/15 px-5 py-2.5 font-cinzel text-[10px] uppercase tracking-widest text-accent-orange transition-colors hover:text-white"
-                  >
+                  <Link to="/battles" className="btn btn-primary">
                     <Swords size={13} aria-hidden="true" /> All battles
                   </Link>
                 )}
@@ -198,10 +201,14 @@ export default function DetailPage({ kind }: DetailPageProps) {
                   <dl className="space-y-5">
                     {entry.stats.map((stat) => (
                       <div key={stat.label}>
-                        <div className="mb-1.5 flex justify-between font-poppins text-xs text-white/60">
+                        <div className="mb-1.5 flex items-baseline justify-between font-poppins text-xs text-white/65">
                           <dt>{stat.label}</dt>
                           <dd>
-                            <AnimatedNumber value={stat.value} suffix="/100" />
+                            <AnimatedNumber
+                              value={stat.value}
+                              suffix="/100"
+                              className="font-mono text-sm font-semibold text-white tabular-nums"
+                            />
                           </dd>
                         </div>
                         <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
@@ -232,7 +239,7 @@ export default function DetailPage({ kind }: DetailPageProps) {
                       <li key={section.heading}>
                         <a
                           href={`#section-${entry.slug}-${slugifyHeading(section.heading)}`}
-                          className="block text-xs text-white/50 transition-colors hover:text-accent-orange"
+                          className="block text-xs text-white/60 transition-colors hover:text-accent-orange"
                         >
                           {section.heading}
                         </a>
@@ -283,15 +290,18 @@ export default function DetailPage({ kind }: DetailPageProps) {
                     <li key={`${item.kind}-${item.slug}`}>
                       <Link
                         to={detailPath(item)}
-                        className="glass-panel flex items-center justify-between gap-3 rounded-xl px-4 py-3 transition-colors hover:border-accent-orange/40"
+                        className="glass-panel group flex items-center justify-between gap-3 rounded-xl px-4 py-3 transition-colors hover:border-accent-orange/40"
                       >
                         <span className="min-w-0">
-                          <span className="block truncate font-cinzel text-sm text-white transition-colors group-hover:text-accent-orange">
+                          <span className="block truncate font-cinzel text-[9px] uppercase tracking-[0.18em] text-accent-gold/80">
+                            {item.kind}
+                          </span>
+                          <span className="mt-0.5 block truncate font-cinzel text-sm text-white transition-colors group-hover:text-accent-orange">
                             {item.title}
                           </span>
-                          <span className="block truncate font-poppins text-[10px] text-white/35">{item.subtitle}</span>
+                          <span className="block truncate font-poppins text-[10px] text-white/55">{item.subtitle}</span>
                         </span>
-                        <ArrowRight size={14} className="shrink-0 text-white/30" aria-hidden="true" />
+                        <ArrowRight size={14} className="shrink-0 text-white/50 transition-transform group-hover:translate-x-0.5 group-hover:text-accent-orange" aria-hidden="true" />
                       </Link>
                     </li>
                   ))}

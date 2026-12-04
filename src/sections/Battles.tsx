@@ -42,7 +42,7 @@ export default function Battles() {
                 className={`px-5 py-3 font-cinzel text-xs font-bold tracking-widest uppercase rounded-full border transition-all duration-300 whitespace-nowrap cursor-pointer ${
                   isActive
                     ? "accent-box-glow border-accent-orange bg-accent-orange/10 text-accent-orange"
-                    : "border-white/5 text-white/45 hover:text-white hover:border-white/10 bg-white/2"
+                    : "border-white/5 text-white/60 hover:text-white hover:border-white/10 bg-white/2"
                 }`}
               >
                 {battle.conflict.split(" vs. ")[0]} VS {battle.conflict.split(" vs. ")[1]}
@@ -109,7 +109,7 @@ export default function Battles() {
                     }}
                   />
                   {/* Avatar Fallback */}
-                  <div className="absolute inset-0 flex items-center justify-center font-cinzel text-xl font-bold bg-[#111] text-white/30 pointer-events-none">
+                  <div className="absolute inset-0 flex items-center justify-center font-cinzel text-xl font-bold bg-[#111] text-white/50 pointer-events-none">
                     {f1.name[0]}
                   </div>
                 </div>
@@ -150,7 +150,7 @@ export default function Battles() {
                       (e.target as any).style.display = "none";
                     }}
                   />
-                  <div className="absolute inset-0 flex items-center justify-center font-cinzel text-xl font-bold bg-[#111] text-white/30 pointer-events-none">
+                  <div className="absolute inset-0 flex items-center justify-center font-cinzel text-xl font-bold bg-[#111] text-white/50 pointer-events-none">
                     {f2.name[0]}
                   </div>
                 </div>
@@ -194,7 +194,7 @@ export default function Battles() {
                       </div>
 
                       {/* Stat Label in the Center */}
-                      <div className="col-span-2 text-center text-[10px] font-cinzel tracking-widest text-white/40 font-bold whitespace-nowrap">
+                      <div className="col-span-2 text-center text-[10px] font-cinzel tracking-widest text-white/55 font-bold whitespace-nowrap">
                         {stat.label}
                       </div>
 

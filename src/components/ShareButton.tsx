@@ -42,9 +42,7 @@ export default function ShareButton({ label = "Share", compact = false }: ShareB
         const copied = await copyToClipboard(window.location.href);
         showToast(copied ? "Link copied to clipboard" : "Could not copy link");
       }}
-      className={`no-print inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-white/10 font-cinzel text-[10px] font-bold uppercase tracking-widest text-white/70 transition-colors hover:border-accent-orange/40 hover:text-white ${
-        compact ? "h-10 w-10 p-0" : "px-5 py-2.5"
-      }`}
+      className={`no-print btn btn-secondary ${compact ? "btn-icon" : ""}`}
     >
       <Share2 size={13} aria-hidden="true" />
       {!compact && label}

@@ -137,7 +137,7 @@ export default function ShinobiDirectory() {
               onChange={(e) => setSearch(e.target.value)}
               className="w-full bg-[#111111] border border-white/10 rounded-xl py-3 pl-11 pr-4 text-sm font-poppins text-white placeholder-white/30 focus:outline-none focus:border-accent-orange/50 transition-colors"
             />
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30" size={16} />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-white/50" size={16} />
           </div>
 
           {/* Dropdowns */}
@@ -157,7 +157,7 @@ export default function ShinobiDirectory() {
                 <option value="Stone">Hidden Stone</option>
                 <option value="Rogue">Rogue/Unknown</option>
               </select>
-              <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none" size={16} />
+              <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-white/55 pointer-events-none" size={16} />
             </div>
 
             {/* Rank Dropdown */}
@@ -179,7 +179,7 @@ export default function ShinobiDirectory() {
                 <option value="Akatsuki">Akatsuki</option>
                 <option value="Genin">Genin</option>
               </select>
-              <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none" size={16} />
+              <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-white/55 pointer-events-none" size={16} />
             </div>
 
             {/* Squad/Affiliation Dropdown */}
@@ -202,7 +202,7 @@ export default function ShinobiDirectory() {
                 <option value="Sand Siblings">Sand Siblings</option>
                 <option value="Hokage Founders">Hokage Founders</option>
               </select>
-              <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none" size={16} />
+              <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-white/55 pointer-events-none" size={16} />
             </div>
           </div>
         </div>
@@ -219,9 +219,9 @@ export default function ShinobiDirectory() {
                 onClick={() => setNatureFilter(nature.name)}
                 className="flex items-center gap-2 px-4 py-2.5 rounded-full border text-[10px] font-cinzel font-bold tracking-widest uppercase transition-all duration-300 cursor-pointer"
                 style={{
-                  borderColor: isActive ? nature.color : "rgba(255, 255, 255, 0.05)",
+                  borderColor: isActive ? nature.color : "rgba(255, 255, 255, 0.1)",
                   backgroundColor: isActive ? `${nature.color}15` : "rgba(255, 255, 255, 0.02)",
-                  color: isActive ? "#ffffff" : "rgba(255, 255, 255, 0.4)",
+                  color: isActive ? "#ffffff" : "rgba(255, 255, 255, 0.62)",
                   boxShadow: isActive ? `0 0 15px ${nature.color}20` : "none"
                 }}
               >
@@ -260,7 +260,7 @@ export default function ShinobiDirectory() {
             <h3 className="font-cinzel text-lg text-white/80 tracking-widest uppercase mb-1">
               No Shinobi Found
             </h3>
-            <p className="text-sm text-white/40 font-poppins">
+            <p className="text-sm text-white/55 font-poppins">
               Try adjusting your village or rank filters.
             </p>
           </div>

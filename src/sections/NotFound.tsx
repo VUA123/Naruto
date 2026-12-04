@@ -67,18 +67,12 @@ export default function NotFound() {
           transition={{ duration: 0.6, delay: 0.24 }}
           className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
         >
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-accent-orange to-accent-gold text-[#0a0a0a] font-cinzel text-xs font-bold tracking-widest uppercase hover:brightness-110 transition-all"
-          >
+          <Link to="/" className="btn btn-primary">
             <ArrowLeft size={14} />
             Return Home
           </Link>
 
-          <Link
-            to="/shinobi"
-            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-white/15 bg-white/5 text-white font-cinzel text-xs font-bold tracking-widest uppercase hover:border-accent-orange/50 hover:text-accent-orange transition-all"
-          >
+          <Link to="/shinobi" className="btn btn-secondary">
             <BookOpen size={14} />
             Browse Shinobi
           </Link>
@@ -93,7 +87,7 @@ export default function NotFound() {
               <li key={item.to}>
                 <Link
                   to={item.to}
-                  className="text-xs font-poppins text-white/45 hover:text-accent-orange transition-colors"
+                  className="text-xs font-poppins text-white/60 hover:text-accent-orange transition-colors"
                 >
                   {item.label}
                 </Link>

@@ -88,7 +88,7 @@ export default function Glossary() {
                     <h3 className="font-cinzel text-lg font-bold text-white tracking-widest uppercase">
                       SHINOBI DICTIONARY
                     </h3>
-                    <p className="text-[10px] text-white/40 tracking-wider font-poppins">
+                    <p className="text-[10px] text-white/55 tracking-wider font-poppins">
                       CORE TERMINOLOGY FOR BEGINNERS
                     </p>
                   </div>
@@ -112,7 +112,7 @@ export default function Glossary() {
                   onChange={(e) => setSearch(e.target.value)}
                   className="w-full bg-[#111111] border border-white/10 rounded-xl py-3 pl-11 pr-4 text-xs font-poppins text-white placeholder-white/30 focus:outline-none focus:border-accent-orange/50 transition-colors"
                 />
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30" size={14} />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-white/50" size={14} />
               </div>
 
               {/* Category Filter Tabs */}
@@ -168,7 +168,7 @@ export default function Glossary() {
                 ))}
 
                 {filteredTerms.length === 0 && (
-                  <div className="text-center py-12 text-white/30">
+                  <div className="text-center py-12 text-white/50">
                     <BookOpen className="mx-auto mb-3 opacity-20" size={32} />
                     <p className="text-xs font-poppins">No terms found matching your query.</p>
                   </div>
@@ -177,7 +177,7 @@ export default function Glossary() {
 
               {/* Footer Quote */}
               <div className="border-t border-white/5 pt-4 mt-4 text-center">
-                <span className="text-[9px] font-cinzel text-white/30 tracking-[0.2em] uppercase block">
+                <span className="text-[9px] font-cinzel text-white/50 tracking-[0.2em] uppercase block">
                   Knowledge is a Shinobi's greatest weapon.
                 </span>
               </div>
@@ -238,7 +238,7 @@ export default function Glossary() {
 
               {/* Scrollable Lore Content */}
               <div className="flex-1 overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
-                <p className="text-xs text-white/50 font-poppins italic border-l-2 border-accent-orange/40 pl-3 py-1.5 mb-6 leading-relaxed bg-white/2 rounded-r-md">
+                <p className="text-xs text-white/65 font-poppins italic border-l-2 border-accent-orange/40 pl-3 py-1.5 mb-6 leading-relaxed bg-white/2 rounded-r-md">
                   {selectedTerm.definition}
                 </p>
                 
@@ -252,7 +252,7 @@ export default function Glossary() {
 
               {/* Footer decorative line */}
               <div className="border-t border-white/5 pt-4 mt-6 text-center">
-                <span className="text-[9px] font-cinzel text-white/30 tracking-[0.25em] uppercase">
+                <span className="text-[9px] font-cinzel text-white/50 tracking-[0.25em] uppercase">
                   CLASSIFIED LEAF CODENAME // SECURE DATA
                 </span>
               </div>

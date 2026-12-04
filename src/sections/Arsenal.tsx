@@ -121,7 +121,7 @@ export default function Arsenal() {
               onChange={(e) => setSearch(e.target.value)}
               className="w-full bg-[#111111] border border-white/10 rounded-xl py-3 pl-11 pr-4 text-sm font-poppins text-white placeholder-white/30 focus:outline-none focus:border-accent-orange/50 transition-colors"
             />
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30" size={16} />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-white/50" size={16} />
           </div>
 
           {/* Rank Dropdown Filter */}
@@ -139,7 +139,7 @@ export default function Arsenal() {
               <option value="D">D-Class (Genin Level)</option>
               <option value="E">E-Class (Academy Level)</option>
             </select>
-            <Compass className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none" size={16} />
+            <Compass className="absolute right-4 top-1/2 -translate-y-1/2 text-white/55 pointer-events-none" size={16} />
           </div>
         </div>
 
@@ -209,14 +209,14 @@ export default function Arsenal() {
                   {/* Footer Abilities & Summoners */}
                   <div className="border-t border-white/5 pt-4 mt-4 space-y-3">
                     <div className="flex items-center gap-1.5 overflow-hidden text-[10px]">
-                      <span className="font-cinzel text-white/30 tracking-wider uppercase shrink-0">
+                      <span className="font-cinzel text-white/50 tracking-wider uppercase shrink-0">
                         Summoners:
                       </span>
                       <span className="text-white/70 truncate font-poppins">{item.summoner}</span>
                     </div>
 
                     <div className="flex items-center gap-1.5 overflow-hidden">
-                      <span className="text-[9px] font-cinzel text-white/30 tracking-wider uppercase shrink-0">
+                      <span className="text-[9px] font-cinzel text-white/50 tracking-wider uppercase shrink-0">
                         Specialties:
                       </span>
                       <div className="flex gap-1 overflow-x-auto scrollbar-none">
@@ -271,7 +271,7 @@ export default function Arsenal() {
                         <h3 className="font-cinzel text-2xl font-bold text-white tracking-wider">
                           {item.name}
                         </h3>
-                        <span className="text-xs font-cinzel text-white/30 tracking-widest font-medium block">
+                        <span className="text-xs font-cinzel text-white/50 tracking-widest font-medium block">
                           {item.japaneseName}
                         </span>
                       </div>
@@ -294,7 +294,7 @@ export default function Arsenal() {
                   {/* Footer Abilities */}
                   <div className="border-t border-white/5 pt-4 mt-4 space-y-3">
                     <div className="flex items-center gap-1.5 overflow-hidden">
-                      <span className="text-[9px] font-cinzel text-white/30 tracking-wider uppercase shrink-0">
+                      <span className="text-[9px] font-cinzel text-white/50 tracking-wider uppercase shrink-0">
                         Combat Mechanics:
                       </span>
                       <div className="flex gap-1 overflow-x-auto scrollbar-none">
@@ -349,7 +349,7 @@ export default function Arsenal() {
                         <h3 className="font-cinzel text-2xl font-bold text-white tracking-wider">
                           {item.name}
                         </h3>
-                        <span className="text-xs font-cinzel text-white/30 tracking-widest font-medium block">
+                        <span className="text-xs font-cinzel text-white/50 tracking-widest font-medium block">
                           {item.japaneseName}
                         </span>
                       </div>
@@ -377,7 +377,7 @@ export default function Arsenal() {
                   {/* Footer Abilities */}
                   <div className="border-t border-white/5 pt-4 mt-4 space-y-3">
                     <div className="flex items-center gap-1.5 overflow-hidden">
-                      <span className="text-[9px] font-cinzel text-white/30 tracking-wider uppercase shrink-0">
+                      <span className="text-[9px] font-cinzel text-white/50 tracking-wider uppercase shrink-0">
                         Technique Effects:
                       </span>
                       <div className="flex gap-1 overflow-x-auto scrollbar-none">
@@ -407,7 +407,7 @@ export default function Arsenal() {
             <h3 className="font-cinzel text-lg text-white/80 tracking-widest uppercase mb-1">
               No Items Found
             </h3>
-            <p className="text-sm text-white/40 font-poppins">
+            <p className="text-sm text-white/55 font-poppins">
               Try adjusting your filters or search terms.
             </p>
           </div>

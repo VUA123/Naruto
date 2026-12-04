@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Eye, RefreshCw, Zap } from "lucide-react";
 import PageHeader from "../components/PageHeader";
@@ -196,7 +196,7 @@ export default function Dojutsu() {
               </div>
 
               {/* Action hints */}
-              <div className="mt-4 flex gap-1.5 items-center text-[10px] font-cinzel text-white/30 tracking-widest uppercase">
+              <div className="mt-4 flex gap-1.5 items-center text-[10px] font-cinzel text-white/50 tracking-widest uppercase">
                 <RefreshCw size={10} className="animate-spin-slow" /> Pupil spins in combat register
               </div>
             </div>
@@ -255,7 +255,7 @@ export default function Dojutsu() {
                       <Zap size={12} className="text-accent-gold" /> Unlocked Abilities
                     </span>
                     {activeStage.abilities.map((ability, index) => (
-                      <div key={index} className="flex gap-2 items-center text-xs text-white/40 font-poppins">
+                      <div key={index} className="flex gap-2 items-center text-xs text-white/55 font-poppins">
                         <span style={{ color: activeStage.color }} className="text-sm font-black">•</span>
                         <span>{ability}</span>
                       </div>
@@ -279,7 +279,7 @@ export default function Dojutsu() {
             <p className="text-xs text-white/60 font-poppins leading-relaxed">
               Passed down exclusively through the noble Hyūga Clan, the Byakugan is easily recognized by its pale, lavender-white, featureless iris. When activated, the blood pathways and blood vessels around the temples bulge intensely.
             </p>
-            <p className="text-xs text-white/50 font-poppins leading-relaxed">
+            <p className="text-xs text-white/65 font-poppins leading-relaxed">
               Unlike the predictive, genjutsu-focused Sharingan, the Byakugan grants absolute, high-fidelity sensory perception:
             </p>
 
@@ -288,7 +288,7 @@ export default function Dojutsu() {
                 <h4 className="text-xs font-cinzel text-white font-bold tracking-wider mb-1 uppercase flex items-center gap-1.5">
                   <Eye size={12} className="text-[#bfdbfe]" /> 360-degree Vision
                 </h4>
-                <p className="text-[11px] text-white/40 font-poppins">
+                <p className="text-[11px] text-white/55 font-poppins">
                   Provides a complete spherical field of vision, allowing the user to see behind them, with only a tiny, needle-thin blind spot near the back of the neck.
                 </p>
               </div>
@@ -297,7 +297,7 @@ export default function Dojutsu() {
                 <h4 className="text-xs font-cinzel text-white font-bold tracking-wider mb-1 uppercase flex items-center gap-1.5">
                   <Sparkles size={12} className="text-[#bfdbfe]" /> Chakra Path Vision
                 </h4>
-                <p className="text-[11px] text-white/40 font-poppins">
+                <p className="text-[11px] text-white/55 font-poppins">
                   Can see through solid barriers, track targets across miles, and visually map out the opponent's entire internal Chakra Pathway System, including all 361 pressure points (Tenketsu).
                 </p>
               </div>

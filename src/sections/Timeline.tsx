@@ -1,4 +1,4 @@
-﻿import { motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Clock, ShieldAlert, Flag, Zap, Award, Users, Swords, Flame, Skull, Eye } from "lucide-react";
 import PageHeader from "../components/PageHeader";
 
@@ -216,7 +216,7 @@ export default function Timeline() {
                         Historical Impact
                       </span>
                       {node.keyDetails.map((detail, dIdx) => (
-                        <div key={dIdx} className="flex gap-2 items-start text-[11px] text-white/40 font-poppins">
+                        <div key={dIdx} className="flex gap-2 items-start text-[11px] text-white/55 font-poppins">
                           <span style={{ color: node.color }} className="leading-none mt-0.5">•</span>
                           <span>{detail}</span>
                         </div>

@@ -47,15 +47,15 @@ export default function Hero({ onExploreClick, customBg, onResetBg }: HeroProps)
 
     const createParticles = () => {
       particles = [];
-      const count = Math.min(Math.floor(window.innerWidth / 15), 100);
+      const count = Math.min(Math.floor(window.innerWidth / 22), 56);
       for (let i = 0; i < count; i++) {
         particles.push({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height + canvas.height,
-          size: Math.random() * 3 + 1,
-          speedY: -(Math.random() * 1.5 + 0.5),
-          speedX: Math.random() * 1 - 0.5,
-          opacity: Math.random() * 0.5 + 0.2,
+          size: Math.random() * 2.4 + 0.8,
+          speedY: -(Math.random() * 1 + 0.35),
+          speedX: Math.random() * 0.8 - 0.4,
+          opacity: Math.random() * 0.28 + 0.08,
           color: colors[Math.floor(Math.random() * colors.length)]
         });
       }
@@ -170,7 +170,7 @@ export default function Hero({ onExploreClick, customBg, onResetBg }: HeroProps)
       </div>
 
       {/* Interactive 3D Sharingan (lazy loaded, hidden on small screens) */}
-      <div className="absolute right-[-9rem] top-1/2 -translate-y-1/2 w-[34rem] h-[34rem] opacity-25 pointer-events-none hidden lg:block z-0">
+      <div className="absolute right-[-10rem] top-1/2 -translate-y-1/2 w-[34rem] h-[34rem] opacity-15 pointer-events-none hidden xl:block z-0">
         <Suspense fallback={null}>
           <SharinganScene />
         </Suspense>
@@ -239,37 +239,30 @@ export default function Hero({ onExploreClick, customBg, onResetBg }: HeroProps)
         {/* Subtitle */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 0.7, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="font-poppins text-sm md:text-base text-white/65 max-w-2xl leading-[1.9] mb-10 text-center"
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.3 }}
+          className="font-poppins text-sm md:text-base text-white/70 max-w-2xl leading-[1.9] mb-10 text-center text-pretty"
         >
           {customBg 
             ? customBg.description 
-            : "Dive deep into the ultimate interactive archive of the Shinobi world. Explore legendary lineages, the chakra nature of hidden villages, and the ancient mysteries of the Tailed Beasts."}
+            : "Explore legendary lineages, the chakra natures of the hidden villages, and the ancient mysteries of the Tailed Beasts — all in one curated archive."}
         </motion.p>
 
-        {/* Action Button */}
+        {/* Primary action */}
         <motion.button
           onClick={onExploreClick}
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          whileHover={{ scale: 1.05 }}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.45 }}
+          whileHover={{ y: -2 }}
           whileTap={{ scale: 0.98 }}
-          className="glass-panel text-white font-cinzel text-sm tracking-widest px-8 py-4 rounded-full font-bold relative group overflow-hidden cursor-pointer"
-          style={{
-            borderColor: `${accentColor}50`,
-            boxShadow: `0 0 20px ${accentColor}15`,
-          }}
+          className="btn btn-primary min-w-[220px]"
         >
-          <div 
-            className="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-300"
-            style={{
-              backgroundImage: `linear-gradient(to right, ${accentColor}, ${theme.secondary})`
-            }}
-          />
-          ENTER THE ROSTER <ArrowRight size={16} aria-hidden="true" />
+          Enter the roster <ArrowRight size={15} aria-hidden="true" />
         </motion.button>
+        <p className="mt-4 text-[11px] tracking-[0.18em] uppercase text-white/60 font-cinzel">
+          Browse shinobi, clans, villages, and lore
+        </p>
       </div>
 
       {/* Down Scroll Indicator */}
@@ -279,7 +272,7 @@ export default function Hero({ onExploreClick, customBg, onResetBg }: HeroProps)
         transition={reducedMotion ? { duration: 0 } : { repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
         onClick={onExploreClick}
         aria-label="Scroll to the shinobi directory"
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 text-white/30 hover:text-white transition-colors cursor-pointer"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 text-white/50 hover:text-white transition-colors cursor-pointer"
       >
         <ChevronDown size={28} />
       </motion.button>

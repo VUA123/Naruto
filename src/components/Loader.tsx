@@ -56,7 +56,7 @@ export default function Loader({ onComplete }: LoaderProps) {
             transition={{ ease: "easeOut" }}
           />
         </div>
-        <span className="text-xs text-white/40 tracking-wider block mt-2">
+        <span className="text-xs text-white/55 tracking-wider block mt-2">
           {Math.min(progress, 100)}%
         </span>
       </div>

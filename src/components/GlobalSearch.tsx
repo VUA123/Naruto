@@ -117,7 +117,7 @@ export default function GlobalSearch({ isOpen, onClose }: GlobalSearchProps) {
           >
             <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3">
               <span className="archive-eyebrow">Global Archive Search</span>
-              <span className="text-[9px] font-cinzel tracking-[0.2em] uppercase text-white/35">
+              <span className="text-[9px] font-cinzel tracking-[0.2em] uppercase text-white/55">
                 {results.length} {results.length === 1 ? "record" : "records"}
               </span>
             </div>
@@ -150,10 +150,10 @@ export default function GlobalSearch({ isOpen, onClose }: GlobalSearchProps) {
               {results.length === 0 ? (
                 <div className="flex flex-col items-center gap-3 py-12 text-center">
                   <Search size={28} className="text-white/15" aria-hidden="true" />
-                  <p className="text-sm text-white/40 font-poppins">
+                  <p className="text-sm text-white/55 font-poppins">
                     No classified records match “{query}”.
                   </p>
-                  <p className="text-[10px] font-cinzel tracking-[0.2em] uppercase text-white/25">
+                  <p className="text-[10px] font-cinzel tracking-[0.2em] uppercase text-white/55">
                     Try a name, clan, village or technique
                   </p>
                 </div>
@@ -176,9 +176,9 @@ export default function GlobalSearch({ isOpen, onClose }: GlobalSearchProps) {
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm font-cinzel font-bold text-white truncate">{entry.title}</span>
-                      <span className="block text-[11px] text-white/40 font-poppins truncate">{entry.subtitle}</span>
+                      <span className="block text-[11px] text-white/55 font-poppins truncate">{entry.subtitle}</span>
                     </span>
-                    <span className="text-[9px] font-cinzel tracking-widest uppercase text-white/35 border border-white/10 rounded-full px-2 py-1 shrink-0">
+                    <span className="text-[9px] font-cinzel tracking-widest uppercase text-white/55 border border-white/10 rounded-full px-2 py-1 shrink-0">
                       {entry.kind}
                     </span>
                   </button>
@@ -186,7 +186,7 @@ export default function GlobalSearch({ isOpen, onClose }: GlobalSearchProps) {
               )}
             </div>
 
-            <div className="flex items-center justify-between gap-3 border-t border-white/10 px-5 py-3 text-[10px] text-white/35 font-cinzel tracking-wider uppercase">
+            <div className="flex items-center justify-between gap-3 border-t border-white/10 px-5 py-3 text-[10px] text-white/55 font-cinzel tracking-wider uppercase">
               <span className="flex items-center gap-2">
                 <ArrowUp size={12} aria-hidden="true" />
                 <ArrowDown size={12} aria-hidden="true" /> Navigate

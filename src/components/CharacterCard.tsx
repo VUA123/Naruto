@@ -11,6 +11,7 @@ interface CharacterCardProps {
 
 export default function CharacterCard({ shinobi }: CharacterCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const [rotateX, setRotateX] = useState(0);
   const [rotateY, setRotateY] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
@@ -19,11 +20,16 @@ export default function CharacterCard({ shinobi }: CharacterCardProps) {
 
   useEffect(() => {
     if (!isOpen) return;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setIsOpen(false);
     };
     window.addEventListener("keydown", handleEscape);
-    return () => window.removeEventListener("keydown", handleEscape);
+    closeButtonRef.current?.focus();
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+      previouslyFocused?.focus?.();
+    };
   }, [isOpen]);
   const initials = shinobi.name
     .replace(/\(.*?\)/g, " ")
@@ -42,9 +48,9 @@ export default function CharacterCard({ shinobi }: CharacterCardProps) {
     const height = rect.height;
     const mouseX = e.clientX - rect.left - width / 2;
     const mouseY = e.clientY - rect.top - height / 2;
-    // Map mouse position to degree rotations
-    setRotateX(-(mouseY / (height / 2)) * 10);
-    setRotateY((mouseX / (width / 2)) * 10);
+    // Map mouse position to a subtle degree rotation
+    setRotateX(-(mouseY / (height / 2)) * 6);
+    setRotateY((mouseX / (width / 2)) * 6);
     card.style.setProperty("--spot-x", `${(e.clientX - rect.left) / width * 100}%`);
     card.style.setProperty("--spot-y", `${(e.clientY - rect.top) / height * 100}%`);
   };
@@ -75,7 +81,7 @@ export default function CharacterCard({ shinobi }: CharacterCardProps) {
         style={{
           transformStyle: "preserve-3d",
           transform: `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
-          transition: "transform 0.1s ease-out",
+          transition: reducedMotion ? "none" : "transform 0.18s ease-out",
         }}
         className="glass-panel-glow pointer-spotlight relative flex h-[420px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl p-6 group"
       >
@@ -89,7 +95,7 @@ export default function CharacterCard({ shinobi }: CharacterCardProps) {
 
         {/* Top Header info */}
         <div className="flex justify-between items-start z-10" style={{ transform: "translateZ(30px)" }}>
-          <span className="text-[10px] text-white/40 tracking-[0.2em] uppercase font-cinzel font-semibold">
+          <span className="text-[10px] text-white/55 tracking-[0.2em] uppercase font-cinzel font-semibold">
             {shinobi.rank}
           </span>
           <div
@@ -133,10 +139,10 @@ export default function CharacterCard({ shinobi }: CharacterCardProps) {
                 {initials}
               </div>
               <div className="text-center">
-                <span className="block text-[9px] font-cinzel tracking-[0.22em] uppercase text-white/45">
+                <span className="block text-[9px] font-cinzel tracking-[0.22em] uppercase text-white/60">
                   {shinobi.clan}
                 </span>
-                <span className="block mt-1 text-[8px] font-poppins tracking-[0.18em] uppercase text-white/25">
+                <span className="block mt-1 text-[8px] font-poppins tracking-[0.18em] uppercase text-white/55">
                   Visual record pending
                 </span>
               </div>
@@ -149,16 +155,21 @@ export default function CharacterCard({ shinobi }: CharacterCardProps) {
           <h3 className="text-xl font-bold font-cinzel tracking-wider text-white transition-all duration-300 group-hover:text-accent-orange">
             {shinobi.name}
           </h3>
-          <p className="text-xs text-white/60 font-poppins line-clamp-2 mt-1">
+          <p className="text-xs text-white/65 font-poppins line-clamp-2 mt-1 leading-relaxed">
             {shinobi.description}
           </p>
         </div>
 
         {/* Click to expand hover hint */}
-        <div className="flex justify-between items-center text-[10px] text-white/30 font-cinzel tracking-widest pt-2 border-t border-white/5 mt-3">
+        <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-3 font-cinzel text-[10px] tracking-widest text-white/60">
           <span>CLAN: {shinobi.clan.toUpperCase()}</span>
-          <span className="flex items-center gap-1 text-accent-orange group-hover:animate-pulse">
-            DETAILS <ArrowRight size={11} aria-hidden="true" />
+          <span className="flex items-center gap-1 text-accent-orange transition-colors group-hover:text-accent-gold">
+            DETAILS{" "}
+            <ArrowRight
+              size={11}
+              aria-hidden="true"
+              className="transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+            />
           </span>
         </div>
       </motion.div>
@@ -183,6 +194,7 @@ export default function CharacterCard({ shinobi }: CharacterCardProps) {
             >
               {/* Close Button */}
               <button
+                ref={closeButtonRef}
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Close character details"
@@ -241,7 +253,7 @@ export default function CharacterCard({ shinobi }: CharacterCardProps) {
                       </h2>
                     </div>
                   </div>
-                  <div className="flex flex-col gap-1 text-xs text-white/50 font-poppins">
+                  <div className="flex flex-col gap-1 text-xs text-white/65 font-poppins">
                     <span className="flex items-center gap-1.5">
                       <Award size={14} className="text-accent-orange" /> Clan:{" "}
                       <strong className="text-white">{shinobi.clan}</strong>

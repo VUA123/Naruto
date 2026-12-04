@@ -42,7 +42,7 @@ export default function JutsuLibrary() {
       case "Wood":
         return { bg: "rgba(16, 185, 129, 0.15)", text: "#10b981", border: "rgba(16, 185, 129, 0.3)" };
       default:
-        return { bg: "rgba(255, 255, 255, 0.05)", text: "#a3a3a3", border: "rgba(255, 255, 255, 0.1)" };
+        return { bg: "rgba(255, 255, 255, 0.05)", text: "#c4c4c4", border: "rgba(255, 255, 255, 0.1)" };
     }
   };
 
@@ -80,7 +80,7 @@ export default function JutsuLibrary() {
               onChange={(e) => setSearch(e.target.value)}
               className="w-full bg-[#111111] border border-white/10 rounded-xl py-3 pl-11 pr-4 text-sm font-poppins text-white placeholder-white/30 focus:outline-none focus:border-accent-orange/50 transition-colors"
             />
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30" size={16} />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-white/50" size={16} />
           </div>
 
           {/* Dropdowns */}
@@ -98,7 +98,7 @@ export default function JutsuLibrary() {
                 <option value="Genjutsu">Genjutsu (Illusion)</option>
                 <option value="Fūinjutsu">Fūinjutsu (Sealing)</option>
               </select>
-              <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none" size={16} />
+              <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-white/55 pointer-events-none" size={16} />
             </div>
 
             {/* Rank Dropdown */}
@@ -113,7 +113,7 @@ export default function JutsuLibrary() {
                 <option value="A">A-Class (Forbidden/Elite)</option>
                 <option value="B">B-Class (Advanced)</option>
               </select>
-              <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none" size={16} />
+              <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-white/55 pointer-events-none" size={16} />
             </div>
           </div>
         </div>
@@ -164,7 +164,7 @@ export default function JutsuLibrary() {
                         <h3 className="font-cinzel text-xl font-bold text-white tracking-wider group-hover:text-accent-orange transition-colors">
                           {jutsu.name}
                         </h3>
-                        <span className="text-xs font-cinzel text-white/30 tracking-widest block font-medium">
+                        <span className="text-xs font-cinzel text-white/50 tracking-widest block font-medium">
                           {jutsu.japaneseName}
                         </span>
                       </div>
@@ -178,7 +178,7 @@ export default function JutsuLibrary() {
 
                   {/* Footer details */}
                   <div className="border-t border-white/5 pt-4 mt-4 space-y-3">
-                    <div className="flex justify-between items-center text-[10px] font-poppins text-white/40">
+                    <div className="flex justify-between items-center text-[10px] font-poppins text-white/55">
                       <span className="flex items-center gap-1.5">
                         <User size={12} className="text-accent-orange" /> Creator:{" "}
                         <strong className="text-white font-medium">{jutsu.creator}</strong>
@@ -199,7 +199,7 @@ export default function JutsuLibrary() {
 
                     {/* Notable Users */}
                     <div className="flex items-center gap-1.5 overflow-hidden">
-                      <span className="text-[9px] font-cinzel text-white/30 tracking-wider uppercase shrink-0">
+                      <span className="text-[9px] font-cinzel text-white/50 tracking-wider uppercase shrink-0">
                         Notable Users:
                       </span>
                       <div className="flex gap-1 overflow-x-auto scrollbar-none pr-4">
@@ -227,7 +227,7 @@ export default function JutsuLibrary() {
             <h3 className="font-cinzel text-lg text-white/80 tracking-widest uppercase mb-1">
               No Jutsu Found
             </h3>
-            <p className="text-sm text-white/40 font-poppins">
+            <p className="text-sm text-white/55 font-poppins">
               Try adjusting your filters or search terms.
             </p>
           </div>

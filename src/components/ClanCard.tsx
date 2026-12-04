@@ -14,7 +14,7 @@ export default function ClanCard({ clan }: ClanCardProps) {
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
-      whileHover={{ y: -8, transition: { duration: 0.2 } }}
+      whileHover={{ y: -4, transition: { duration: 0.2 } }}
       className="glass-panel pointer-spotlight relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/5 p-8 group"
       {...spotlight}
     >
@@ -45,7 +45,7 @@ export default function ClanCard({ clan }: ClanCardProps) {
         </h3>
 
         {/* Description */}
-        <p className="text-sm text-white/50 leading-relaxed font-poppins mb-6">
+        <p className="text-sm text-white/65 leading-relaxed font-poppins mb-6">
           {clan.description}
         </p>
 
@@ -63,7 +63,7 @@ export default function ClanCard({ clan }: ClanCardProps) {
       <div>
         {/* Notable Members */}
         <div className="mb-6">
-          <span className="text-[10px] font-cinzel text-white/40 tracking-widest block mb-2 uppercase">
+          <span className="text-[10px] font-cinzel text-white/55 tracking-widest block mb-2 uppercase">
             Notable Members
           </span>
           <div className="flex flex-wrap gap-1.5">
@@ -79,7 +79,7 @@ export default function ClanCard({ clan }: ClanCardProps) {
         </div>
 
         {/* Stats bar */}
-        <div className="pt-4 border-t border-white/5 flex justify-between items-center text-xs text-white/40">
+        <div className="pt-4 border-t border-white/10 flex justify-between items-center text-xs text-white/55">
           <span>Influence</span>
           <div className="flex gap-1.5 items-center">
             <div className="w-16 h-1.5 bg-white/10 rounded-full overflow-hidden">

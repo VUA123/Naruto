@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 import { Link } from "react-router-dom";
 import useArchiveStore from "../hooks/useArchiveStore";
@@ -71,24 +70,23 @@ export default function Footer() {
               </span>
             </Link>
 
-            <p className="font-poppins text-sm text-white/45 max-w-sm mb-8 leading-relaxed">
+            <p className="font-poppins text-sm text-white/60 max-w-sm mb-8 leading-relaxed">
               A curated interactive archive of the Shinobi world. Explore
               legendary lineages, the chakra natures of the hidden villages, and
               the ancient mysteries of the Tailed Beasts.
             </p>
 
-            <motion.button
+            <button
+              type="button"
               onClick={scrollToTop}
-              whileHover={{ y: -3 }}
-              whileTap={{ scale: 0.96 }}
-              className="inline-flex items-center gap-2 text-[10px] font-cinzel font-bold tracking-[0.25em] uppercase text-white/50 hover:text-accent-orange transition-colors cursor-pointer"
+              className="group inline-flex cursor-pointer items-center gap-2 font-cinzel text-[10px] font-bold uppercase tracking-[0.25em] text-white/60 transition-colors hover:text-accent-orange"
               aria-label="Scroll back to top"
             >
-              <span className="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center hover:border-accent-orange/40 transition-colors">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 transition-all group-hover:-translate-y-0.5 group-hover:border-accent-orange/40 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
                 <ArrowUp size={16} />
               </span>
               Back to top
-            </motion.button>
+            </button>
           </div>
 
           {/* Sitemap */}
@@ -98,7 +96,7 @@ export default function Footer() {
           >
             {FOOTER_COLUMNS.map((column) => (
               <div key={column.title}>
-                <h2 className="font-cinzel text-[10px] font-bold tracking-[0.25em] uppercase text-accent-gold/60 mb-4">
+                <h2 className="mb-4 font-cinzel text-[10px] font-bold uppercase tracking-[0.25em] text-accent-gold/75">
                   {column.title}
                 </h2>
                 <ul className="flex flex-col gap-2.5">
@@ -119,7 +117,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom copyright and disclaimer */}
-        <div className="w-full pt-8 flex flex-col lg:flex-row justify-between items-start lg:items-center text-xs text-white/30 gap-4">
+        <div className="w-full pt-8 flex flex-col lg:flex-row justify-between items-start lg:items-center text-xs text-white/50 gap-4">
           <div>
             <p>
               © {new Date().getFullYear()} Ninja Chronicles. A fan-made archive,
@@ -127,7 +125,7 @@ export default function Footer() {
             </p>
             <Link
               to="/saved"
-              className="tabular-nums mt-2 inline-flex items-center gap-2 text-[11px] text-white/45 transition-colors hover:text-accent-orange"
+              className="tabular-nums mt-2 inline-flex items-center gap-2 text-[11px] text-white/60 transition-colors hover:text-accent-orange"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-accent-orange" aria-hidden="true" />
               Archive progress: {visited.length} / {DETAIL_ENTRIES.length} records viewed

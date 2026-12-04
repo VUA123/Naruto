@@ -129,14 +129,14 @@ function FighterCard({ fighter, side, reducedMotion }: FighterCardProps) {
             <p className={`flex items-center justify-center gap-1.5 ${detailAlign}`}>
               <MapPin size={13} className="shrink-0 text-accent-orange" aria-hidden="true" />
               <span>
-                <span className="text-white/35">Village:</span>{" "}
+                <span className="text-white/55">Village:</span>{" "}
                 <strong className="font-medium text-white/85">{fighter.village}</strong>
               </span>
             </p>
             <p className={`flex items-center justify-center gap-1.5 ${detailAlign}`}>
               <Sparkles size={13} className="shrink-0 text-accent-orange" aria-hidden="true" />
               <span>
-                <span className="text-white/35">Clan:</span>{" "}
+                <span className="text-white/55">Clan:</span>{" "}
                 <strong className="font-medium text-white/85">{fighter.clan}</strong>
               </span>
             </p>
@@ -278,7 +278,7 @@ export default function Compare() {
               type="button"
               onClick={handleSwap}
               aria-label="Swap fighters"
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-2.5 font-cinzel text-[11px] font-bold uppercase tracking-widest text-white/75 transition-colors hover:border-accent-orange/40 hover:text-accent-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-orange focus-visible:ring-offset-2 focus-visible:ring-offset-[#070707]"
+              className="btn btn-secondary"
             >
               <ArrowLeftRight size={14} aria-hidden="true" /> Swap fighters
             </button>
@@ -286,7 +286,7 @@ export default function Compare() {
               type="button"
               onClick={handleRandom}
               aria-label="Random matchup"
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-accent-orange/30 bg-accent-orange/10 px-5 py-2.5 font-cinzel text-[11px] font-bold uppercase tracking-widest text-accent-orange transition-colors hover:bg-accent-orange/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-orange focus-visible:ring-offset-2 focus-visible:ring-offset-[#070707]"
+              className="btn btn-primary"
             >
               <Shuffle size={14} aria-hidden="true" /> Random matchup
             </button>
@@ -318,7 +318,7 @@ export default function Compare() {
             <h3 className="flex items-center gap-2 font-cinzel text-sm font-bold uppercase tracking-[0.18em] text-accent-gold">
               <Sparkles size={14} className="text-accent-orange" aria-hidden="true" /> Stat breakdown
             </h3>
-            <span className="hidden font-poppins text-[10px] uppercase tracking-widest text-white/30 sm:block">
+            <span className="hidden font-poppins text-[10px] uppercase tracking-widest text-white/50 sm:block">
               Scale 0 — 100
             </span>
           </div>
@@ -374,7 +374,7 @@ export default function Compare() {
                     </p>
                     <p
                       className={`truncate font-poppins text-[8px] uppercase tracking-wider ${
-                        leaderName ? "text-accent-orange" : "text-white/30"
+                        leaderName ? "text-accent-orange" : "text-white/50"
                       }`}
                     >
                       {leaderName ? `${leaderName.split(" ")[0]} +${gap}` : "Even"}
@@ -433,13 +433,13 @@ export default function Compare() {
           </h3>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             <div className="rounded-xl border border-white/5 bg-white/2 p-4">
-              <p className="font-poppins text-[10px] uppercase tracking-widest text-white/35">
+              <p className="font-poppins text-[10px] uppercase tracking-widest text-white/55">
                 {left.name} · Total
               </p>
               <AnimatedNumber value={leftTotal} className="mt-1 block font-cinzel text-2xl font-black text-white" />
             </div>
             <div className="rounded-xl border border-white/5 bg-white/2 p-4">
-              <p className="font-poppins text-[10px] uppercase tracking-widest text-white/35">
+              <p className="font-poppins text-[10px] uppercase tracking-widest text-white/55">
                 {left.name} · Average
               </p>
               <AnimatedNumber
@@ -449,13 +449,13 @@ export default function Compare() {
               />
             </div>
             <div className="rounded-xl border border-white/5 bg-white/2 p-4">
-              <p className="font-poppins text-[10px] uppercase tracking-widest text-white/35">
+              <p className="font-poppins text-[10px] uppercase tracking-widest text-white/55">
                 {right.name} · Total
               </p>
               <AnimatedNumber value={rightTotal} className="mt-1 block font-cinzel text-2xl font-black text-white" />
             </div>
             <div className="rounded-xl border border-white/5 bg-white/2 p-4">
-              <p className="font-poppins text-[10px] uppercase tracking-widest text-white/35">
+              <p className="font-poppins text-[10px] uppercase tracking-widest text-white/55">
                 {right.name} · Average
               </p>
               <AnimatedNumber
@@ -484,7 +484,7 @@ export default function Compare() {
                   key={`${overlap.label}-${overlap.value}-${index}`}
                   className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 font-poppins text-xs text-white/85"
                 >
-                  <span className="mr-1.5 font-cinzel text-[9px] uppercase tracking-widest text-white/35">
+                  <span className="mr-1.5 font-cinzel text-[9px] uppercase tracking-widest text-white/55">
                     {overlap.label}
                   </span>
                   {overlap.value}
@@ -492,7 +492,7 @@ export default function Compare() {
               ))}
             </div>
           ) : (
-            <p className="font-poppins text-xs text-white/45">
+            <p className="font-poppins text-xs text-white/60">
               No shared clan, home village or chakra nature — a true clash of opposing paths.
             </p>
           )}

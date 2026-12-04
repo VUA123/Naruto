@@ -56,6 +56,24 @@ h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
 }
 
+/* Accessible focus fallback; component-level focus rings still take precedence. */
+:where(a, button, [role="button"], select, input, textarea, summary):focus-visible {
+  outline: 2px solid rgb(var(--accent-rgb) / 0.85);
+  outline-offset: 3px;
+}
+
+/* Honour reduced-motion for CSS-driven animation as well as Framer Motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Glassmorphism utilities — one consistent surface language site-wide */
 .glass-panel,
 .glass-panel-glow {
@@ -70,20 +88,19 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .glass-panel-glow {
-  border-color: rgb(var(--accent-rgb) / 0.18);
+  border-color: rgb(var(--accent-rgb) / 0.14);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 0 26px rgb(var(--accent-rgb) / 0.07),
-    0 18px 40px rgba(0, 0, 0, 0.25);
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 12px 32px rgba(0, 0, 0, 0.22);
 }
 
 .glass-panel:hover,
 .glass-panel-glow:hover {
-  border-color: rgb(var(--accent-rgb) / 0.3);
+  border-color: rgb(var(--accent-rgb) / 0.24);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 0 30px rgb(var(--accent-rgb) / 0.09),
-    0 22px 48px rgba(0, 0, 0, 0.3);
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 0 0 1px rgb(var(--accent-rgb) / 0.06),
+    0 18px 40px rgba(0, 0, 0, 0.28);
 }
 
 /* Theme-aware glow helpers */
@@ -109,8 +126,8 @@ h1, h2, h3, h4, h5, h6 {
   pointer-events: none;
   background: radial-gradient(
     340px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgb(var(--accent-rgb) / 0.14),
-    transparent 70%
+    rgb(var(--accent-rgb) / 0.1),
+    transparent 72%
   );
   opacity: 0;
   transition: opacity 0.3s ease;
@@ -122,6 +139,122 @@ h1, h2, h3, h4, h5, h6 {
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Button system — one primary action, clear secondary/ghost hierarchy */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 999px;
+  font-family: var(--font-cinzel);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 0.85rem 1.35rem;
+  border: 1px solid transparent;
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, filter 0.25s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:focus-visible {
+  outline: 2px solid rgb(var(--accent-rgb) / 0.85);
+  outline-offset: 3px;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  color: #0d0d0f;
+  background: linear-gradient(135deg, var(--color-accent-orange), var(--color-accent-gold));
+  box-shadow: 0 10px 28px rgb(var(--accent-rgb) / 0.2);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.04);
+  box-shadow: 0 14px 32px rgb(var(--accent-rgb) / 0.26);
+}
+
+.btn-secondary {
+  color: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.btn-secondary:hover {
+  color: #ffffff;
+  border-color: rgb(var(--accent-rgb) / 0.32);
+  background: rgb(var(--accent-rgb) / 0.06);
+}
+
+.btn-ghost {
+  color: rgba(255, 255, 255, 0.68);
+  background: transparent;
+  padding-inline: 0.65rem;
+}
+
+.btn-ghost:hover {
+  color: var(--color-accent-orange);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.btn-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+}
+
+.btn-toggle[aria-pressed="true"] {
+  color: var(--color-accent-orange);
+  border-color: rgb(var(--accent-rgb) / 0.42);
+  background: rgb(var(--accent-rgb) / 0.12);
+}
+
+/* Small structural helpers used across dossiers and directories */
+.meta-label {
+  display: block;
+  font-family: var(--font-cinzel);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.meta-value {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--font-poppins);
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-cinzel);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent-gold);
 }
 
 /* Custom Cursor Styles */
@@ -250,15 +383,15 @@ h1, h2, h3, h4, h5, h6 {
 
 .archive-title {
   font-family: var(--font-cinzel);
-  font-size: clamp(2rem, 5.2vw, 3.6rem);
+  font-size: clamp(1.9rem, 4.8vw, 3.25rem);
   font-weight: 900;
-  letter-spacing: 0.09em;
-  line-height: 1.06;
+  letter-spacing: 0.07em;
+  line-height: 1.08;
   text-transform: uppercase;
   color: #ffffff;
   margin: 0;
   text-wrap: balance;
-  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
 }
 
 .archive-divider {
@@ -275,13 +408,13 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .archive-subtitle {
-  max-width: 48rem;
+  max-width: 42rem;
   margin: 0;
   font-family: var(--font-poppins);
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   letter-spacing: 0.01em;
-  line-height: 1.75;
-  color: rgba(255, 255, 255, 0.58);
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.66);
   text-wrap: pretty;
 }
 

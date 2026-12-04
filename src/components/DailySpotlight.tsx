@@ -169,7 +169,7 @@ export default function DailySpotlight() {
                 type="button"
                 onClick={handleSurprise}
                 aria-pressed={isSurprise}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-accent-orange/40 bg-accent-orange/10 px-5 py-2.5 font-cinzel text-[11px] font-bold uppercase tracking-[0.18em] text-accent-orange transition-colors hover:bg-accent-orange/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-orange focus-visible:ring-offset-2 focus-visible:ring-offset-[#070707] motion-reduce:transition-none"
+                className="btn btn-secondary btn-toggle"
               >
                 <Shuffle size={14} aria-hidden="true" />
                 Surprise me
@@ -178,7 +178,7 @@ export default function DailySpotlight() {
                 <button
                   type="button"
                   onClick={() => setSurprise(null)}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 font-cinzel text-[11px] font-bold uppercase tracking-[0.18em] text-white/70 transition-colors hover:border-accent-gold/40 hover:text-accent-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-orange focus-visible:ring-offset-2 focus-visible:ring-offset-[#070707] motion-reduce:transition-none"
+                  className="btn btn-ghost"
                 >
                   <RotateCcw size={14} aria-hidden="true" />
                   Back to today
@@ -231,10 +231,10 @@ export default function DailySpotlight() {
                 <h3 className="mt-3 font-cinzel text-2xl font-black tracking-wider text-white transition-colors duration-300 group-hover:text-accent-orange motion-reduce:transition-none">
                   {picks.shinobi.name}
                 </h3>
-                <p className="mt-1 font-poppins text-xs uppercase tracking-[0.16em] text-white/45">
+                <p className="mt-1 font-poppins text-xs uppercase tracking-[0.16em] text-white/55">
                   {picks.shinobi.rank}
                 </p>
-                <p className="mt-4 line-clamp-3 font-poppins text-sm leading-relaxed text-white/60">
+                <p className="mt-4 line-clamp-3 font-poppins text-sm leading-relaxed text-white/65">
                   {picks.shinobi.description}
                 </p>
                 <dl className="mt-5 grid grid-cols-2 gap-3 font-poppins text-xs">
@@ -264,7 +264,7 @@ export default function DailySpotlight() {
                       </span>
                     ))}
                 </div>
-                <span className="mt-auto flex items-center gap-1.5 border-t border-white/5 pt-5 font-cinzel text-[10px] uppercase tracking-[0.2em] text-white/40 transition-colors duration-300 group-hover:text-accent-gold motion-reduce:transition-none">
+                <span className="mt-auto flex items-center gap-1.5 border-t border-white/5 pt-5 font-cinzel text-[10px] uppercase tracking-[0.2em] text-white/55 transition-colors duration-300 group-hover:text-accent-gold motion-reduce:transition-none">
                   View shinobi file
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </span>
@@ -315,7 +315,7 @@ export default function DailySpotlight() {
                 <p lang="ja" className="mt-1 font-cinzel text-lg text-accent-gold/80">
                   {picks.jutsu.japaneseName}
                 </p>
-                <p className="mt-4 line-clamp-4 font-poppins text-sm leading-relaxed text-white/60">
+                <p className="mt-4 line-clamp-4 font-poppins text-sm leading-relaxed text-white/65">
                   {picks.jutsu.description}
                 </p>
                 <dl className="mt-5 grid gap-3 font-poppins text-xs">
@@ -334,7 +334,7 @@ export default function DailySpotlight() {
                     </dd>
                   </div>
                 </dl>
-                <span className="mt-auto flex items-center gap-1.5 border-t border-white/5 pt-5 font-cinzel text-[10px] uppercase tracking-[0.2em] text-white/40 transition-colors duration-300 group-hover:text-accent-gold motion-reduce:transition-none">
+                <span className="mt-auto flex items-center gap-1.5 border-t border-white/5 pt-5 font-cinzel text-[10px] uppercase tracking-[0.2em] text-white/55 transition-colors duration-300 group-hover:text-accent-gold motion-reduce:transition-none">
                   View jutsu file
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </span>

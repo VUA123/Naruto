@@ -199,7 +199,7 @@ export default function Gallery({ onSelectBackground, activeBgId }: GalleryProps
                 <button
                   type="button"
                   onClick={setBackground}
-                  className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-full border border-accent-orange/45 bg-accent-orange/10 px-6 py-3 font-cinzel text-[11px] font-bold uppercase tracking-widest text-accent-orange transition-colors hover:bg-accent-orange/20"
+                  className="btn btn-primary mt-6"
                 >
                   {activeBgId === selectedItem.id ? <Check size={14} /> : <Sigil name="leaf" size={14} />}
                   {activeBgId === selectedItem.id ? "Current home background" : "Set as home background"}

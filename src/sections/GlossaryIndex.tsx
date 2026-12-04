@@ -33,7 +33,7 @@ export default function GlossaryIndex() {
 
         <div className="flex flex-col md:flex-row gap-4 mb-8">
           <div className="relative flex-1">
-            <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30" aria-hidden="true" />
+            <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/50" aria-hidden="true" />
             <input
               type="search"
               value={search}
@@ -72,14 +72,14 @@ export default function GlossaryIndex() {
                 <BookOpen size={16} className="text-accent-gold shrink-0" aria-hidden="true" />
                 <span className="min-w-0">
                   <span className="block font-cinzel text-sm text-white group-hover:text-accent-orange transition-colors truncate">{entry.title}</span>
-                  <span className="block text-[10px] text-white/35 font-poppins truncate">{entry.subtitle}</span>
+                  <span className="block text-[10px] text-white/55 font-poppins truncate">{entry.subtitle}</span>
                 </span>
               </Link>
             </li>
           ))}
         </ul>
         {terms.length === 0 && (
-          <p className="text-center text-white/40 text-sm font-poppins py-12">No terms match that search.</p>
+          <p className="text-center text-white/55 text-sm font-poppins py-12">No terms match that search.</p>
         )}
       </div>
     </section>

@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { VILLAGE_DATA } from "../data/villages";
 import { Star, Shield, Landmark, Users, Map, Sparkles } from "lucide-react";
@@ -99,7 +99,7 @@ export default function Villages() {
             <div className="w-full max-w-[500px] aspect-[500/350] bg-[#111111]/40 border border-white/5 rounded-3xl relative overflow-hidden shadow-2xl p-4">
               
               {/* Tactical overlay indicators */}
-              <div className="absolute top-4 left-4 flex items-center gap-1.5 text-[9px] font-cinzel text-white/40 uppercase tracking-widest">
+              <div className="absolute top-4 left-4 flex items-center gap-1.5 text-[9px] font-cinzel text-white/55 uppercase tracking-widest">
                 <Map size={12} className="text-accent-red" /> TACTICAL GEOGRAPHIC GRID
               </div>
 
@@ -167,7 +167,7 @@ export default function Villages() {
                             ? "#ffffff"
                             : isHovered
                             ? region.color
-                            : "rgba(255, 255, 255, 0.35)",
+                            : "rgba(255, 255, 255, 0.55)",
                           textShadow: isSelected
                             ? `0 0 8px ${region.color}`
                             : "none",
@@ -182,7 +182,7 @@ export default function Villages() {
             </div>
 
             {/* Quick helper legend */}
-            <div className="mt-4 flex flex-wrap gap-4 text-[10px] font-cinzel text-white/35 tracking-widest uppercase">
+            <div className="mt-4 flex flex-wrap gap-4 text-[10px] font-cinzel text-white/55 tracking-widest uppercase">
               <span className="flex items-center gap-1.5"><Sigil name="stone" size={12} /> Earth</span>
               <span className="flex items-center gap-1.5"><Sigil name="sand" size={12} /> Wind</span>
               <span className="flex items-center gap-1.5"><Sigil name="leaf" size={12} /> Fire</span>
@@ -214,7 +214,7 @@ export default function Villages() {
                   </div>
 
                   <div className="bg-[#111111] border border-white/5 rounded-xl px-4 py-3 text-right shrink-0">
-                    <span className="text-[10px] font-cinzel text-white/40 tracking-wider block uppercase">
+                    <span className="text-[10px] font-cinzel text-white/55 tracking-wider block uppercase">
                       Current {selectedVillage.leaderTitle}
                     </span>
                     <span className="text-sm font-semibold font-cinzel text-white">

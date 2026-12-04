@@ -40,7 +40,7 @@ export default function BijuuCodex() {
               className={`px-3 py-1.5 rounded-xl text-[10px] font-cinzel tracking-widest uppercase transition-all duration-300 cursor-pointer ${
                 activeIndex === idx
                   ? "bg-gradient-to-r from-accent-purple to-accent-orange text-white font-bold"
-                  : "bg-white/2 text-white/40 border border-white/5 hover:text-white hover:bg-white/5"
+                  : "bg-white/2 text-white/55 border border-white/5 hover:text-white hover:bg-white/5"
               }`}
             >
               {bijuu.name.split(" (")[1]?.replace(")", "") || "10-Tails"}
@@ -133,7 +133,7 @@ export default function BijuuCodex() {
                 </p>
 
                 <div className="mb-6">
-                  <span className="text-[10px] font-cinzel text-white/40 tracking-widest block mb-1.5 uppercase">
+                  <span className="text-[10px] font-cinzel text-white/55 tracking-widest block mb-1.5 uppercase">
                     Host Jinchuriki
                   </span>
                   <p className="text-xs text-white/90 font-semibold font-poppins">
@@ -143,7 +143,7 @@ export default function BijuuCodex() {
 
                 {/* Unique Abilities */}
                 <div className="mb-8">
-                  <span className="text-[10px] font-cinzel text-white/40 tracking-widest block mb-2.5 uppercase">
+                  <span className="text-[10px] font-cinzel text-white/55 tracking-widest block mb-2.5 uppercase">
                     Classified Abilities
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -167,7 +167,7 @@ export default function BijuuCodex() {
                   { label: "Defense Shield", value: activeBijuu.stats.defense, color: activeBijuu.color },
                 ].map((stat, i) => (
                   <div key={i} className="text-center">
-                    <span className="text-[10px] font-cinzel text-white/40 tracking-wider block uppercase mb-2">
+                    <span className="text-[10px] font-cinzel text-white/55 tracking-wider block uppercase mb-2">
                       {stat.label}
                     </span>
                     <AnimatedNumber
